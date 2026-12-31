@@ -44,6 +44,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .lh .so{color:var(--ac);font-weight:600;cursor:pointer}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:var(--surf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer;position:relative}
+.grid .res-full{grid-column:1/-1}
 .card .ph{height:130px;overflow:hidden;position:relative;background:var(--surf2)}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .card .ph .badge{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 7px;border-radius:8px;z-index:2}
@@ -58,7 +59,21 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .card.shake{animation:shake .35s ease-in-out}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
 .star-icon{width:20px;height:20px;display:block}
-.res-av{width:64px;height:64px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--surf2);margin:11px 11px 0;border:2px solid var(--bd)}
+/* ===== ВИЗИТКА РЕЗЮМЕ ===== */
+.res-cover{height:175px;background-size:cover;background-position:center 30%;background-color:var(--surf2);position:relative}
+.res-cover-empty{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3a5a40,#243a28)}
+.res-cover-empty span{font-family:'Playfair Display',serif;font-size:64px;color:rgba(255,255,255,.85)}
+.res-body{padding:13px 13px 12px}
+.res-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1.15;margin-bottom:4px}
+.res-meta{font-size:13px;color:var(--mu);margin-bottom:6px}
+.res-salary{color:var(--ac);font-weight:700;font-size:18px;margin-bottom:10px}
+.res-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}
+.res-strip::-webkit-scrollbar{display:none}
+.strip-item{position:relative;width:58px;height:58px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--surf2)}
+.strip-item img{width:100%;height:100%;object-fit:cover;display:block}
+.strip-empty{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.strip-badge{position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.72);color:#fff;font-size:9px;padding:1px 5px;border-radius:6px}
+.res-works-count{font-size:12px;color:var(--mu);margin-top:7px}
 .ad{background:var(--surf2);border:1px dashed var(--bd);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
 .ad .tg{font-size:9px;letter-spacing:1px;color:var(--mu);text-transform:uppercase;border:1px solid var(--bd);border-radius:6px;padding:2px 6px;align-self:flex-start}
 .ad b{font-family:'Playfair Display',serif;font-size:15px;margin-top:8px}
@@ -240,7 +255,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <div class="cl">Выйти из гостевого режима</div>
 </section>
 
-<!-- ВАКАНСИИ / РЕЗЮМЕ (портфолио внутри резюме) -->
+<!-- ВАКАНСИИ / РЕЗЮМЕ -->
 <section class="screen" id="s-jobs">
  <div class="hrow"><button class="back" onclick="go('s-list')">‹</button><div class="ht serif" style="font-size:23px">Работа</div><button class="back" onclick="openAddForm(currentTab)">+</button></div>
  <div class="chips" style="margin-bottom:16px">
@@ -272,7 +287,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <div class="hrow"><button class="back" onclick="go('s-jobs')">‹</button><div class="form-title" id="add-item-title">Новая запись</div></div>
  <form id="add-item-form">
   <div class="form-group" id="item-avatar-group" style="display:none">
-   <label>Фото профиля (карточка контакта)</label>
+   <label>Фото профиля (крупно на визитке)</label>
    <input type="file" id="item-avatar" accept="image/*" class="photo-input">
    <div class="avatar-preview" id="avatar-prev" style="display:none"></div>
   </div>
@@ -345,7 +360,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <iframe id="pdf-viewer-frame"></iframe>
 </div>
 
-<!-- ПРОСМОТР РАБОТЫ (ГАЛЕРЕЯ) -->
+<!-- ПРОСМОТР РАБОТЫ -->
 <div class="work-gallery" id="work-gallery">
  <div class="wg-head">
   <button onclick="closeWorkGallery()">‹</button>
@@ -381,7 +396,7 @@ let wgPhotos=[],wgIdx=0;
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 function go(id){scr.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));fab.style.display=(id==='s-list')?'flex':'none';window.scrollTo(0,0);}
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.s));
-function galleryNav(dir){if(!currentGallery.length)return;currentGalleryIdx=(currentGalleryIdx+dir+currentGallery.length)%currentGallery.length;currentGallery.forEach((img,i)=>img.classList.toggle('active',i===currentGalleryIdx));document.querySelectorAll('#detail-gallery .gallery-dot, #di-gallery .gallery-dot').forEach((d,i)=>{const parent=d.parentElement;const siblings=[...parent.children];const idx=siblings.indexOf(d);if(idx===currentGalleryIdx)d.classList.add('active');else d.classList.remove('active');});}
+function galleryNav(dir){if(!currentGallery.length)return;currentGalleryIdx=(currentGalleryIdx+dir+currentGallery.length)%currentGallery.length;currentGallery.forEach((img,i)=>img.classList.toggle('active',i===currentGalleryIdx));const dots=document.querySelectorAll('.gallery-dot');dots.forEach((d,i)=>d.classList.toggle('active',i===currentGalleryIdx));}
 function wgNav(dir){if(!wgPhotos.length)return;wgIdx=(wgIdx+dir+wgPhotos.length)%wgPhotos.length;const imgs=document.querySelectorAll('#wg-body img');imgs.forEach((img,i)=>img.classList.toggle('active',i===wgIdx));document.querySelectorAll('#wg-dots .dot').forEach((d,i)=>d.classList.toggle('active',i===wgIdx));}
 function openWorkGallery(work){
  wgPhotos=work.photoKeys||[];wgIdx=0;
@@ -404,6 +419,7 @@ function closeWorkGallery(){document.getElementById('work-gallery').classList.re
 
 function haversine(a,b,c,d){const R=6371e3,f1=a*Math.PI/180,f2=c*Math.PI/180,df=(c-a)*Math.PI/180,dl=(d-b)*Math.PI/180,x=Math.sin(df/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function fmtDist(m){return m<1000?Math.round(m)+' м':(m/1000).toFixed(1)+' км';}
+function pluralWorks(n){if(n%10===1&&n%100!==11)return n+' работа';if([2,3,4].includes(n%10)&&![12,13,14].includes(n%100))return n+' работы';return n+' работ';}
 async function detectLocation(){const btn=document.getElementById('geo-btn'),ic=document.getElementById('geo-icon'),tx=document.getElementById('geo-text'),inp=document.getElementById('f-location');btn.classList.add('loading');ic.textContent='⏳';tx.textContent='Определяю...';try{const pos=await new Promise((res,rej)=>{if(!navigator.geolocation){rej(new Error());return;}navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:10000});});userLat=pos.coords.latitude;userLon=pos.coords.longitude;const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLat}&lon=${userLon}&zoom=18&addressdetails=1`);const d=await r.json();inp.value=d.display_name||`${userLat.toFixed(5)}, ${userLon.toFixed(5)}`;ic.textContent='✅';tx.textContent='Местоположение определено';setTimeout(()=>{ic.textContent='📍';tx.textContent='Определить моё местоположение';},3000);}catch(e){ic.textContent='❌';tx.textContent='Не удалось. Разрешите геолокацию.';btn.classList.remove('loading');}}
 
 function starSVG(filled){
@@ -516,14 +532,12 @@ async function hydrate(root){
 async function migrate(){
  if(localStorage.getItem('antresol_migrated_v2'))return;
  try{
-  // Перенос старых фото из localStorage в mediaDB
   const L=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
   for(const it of L){if(Array.isArray(it.photos)){const keys=[];for(let i=0;i<it.photos.length;i++){const k='m_'+it.id+'_'+i;await saveMedia(k,it.photos[i]);keys.push(k);}it.photoKeys=keys;delete it.photos;}}
   localStorage.setItem('antresol_listings',JSON.stringify(L));
   const R=JSON.parse(localStorage.getItem('antresol_resumes')||'[]');
   for(const it of R){if(it.avatar){const k='av_'+it.id;await saveMedia(k,it.avatar);it.avatarKey=k;delete it.avatar;}}
   localStorage.setItem('antresol_resumes',JSON.stringify(R));
-  // Миграция портфолио в резюме
   const P=JSON.parse(localStorage.getItem('antresol_portfolio')||'[]');
   if(P.length){
    for(const w of P){
@@ -554,7 +568,7 @@ let currentAvatar=null;
 document.getElementById('item-avatar').addEventListener('change',function(e){
  const file=e.target.files[0];if(!file)return;
  const reader=new FileReader();
- reader.onload=ev=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const s=240;cv.width=s;cv.height=s;const min=Math.min(img.width,img.height);const sx=(img.width-min)/2,sy=(img.height-min)/2;cv.getContext('2d').drawImage(img,sx,sy,min,min,0,0,s,s);currentAvatar=cv.toDataURL('image/jpeg',0.85);const p=document.getElementById('avatar-prev');p.style.backgroundImage=`url('${currentAvatar}')`;p.style.display='block';};img.src=ev.target.result;};
+ reader.onload=ev=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const s=600;cv.width=s;cv.height=s;const min=Math.min(img.width,img.height);const sx=(img.width-min)/2,sy=(img.height-min)/2;cv.getContext('2d').drawImage(img,sx,sy,min,min,0,0,s,s);currentAvatar=cv.toDataURL('image/jpeg',0.85);const p=document.getElementById('avatar-prev');p.style.backgroundImage=`url('${currentAvatar}')`;p.style.display='block';};img.src=ev.target.result;};
  reader.readAsDataURL(file);
 });
 
@@ -577,8 +591,8 @@ async function openPdfViewer(resumeId){
 }
 function closePdfViewer(){document.getElementById('pdf-viewer').classList.remove('on');document.getElementById('pdf-viewer-frame').src='';}
 
-/* ===== РАБОТЫ В ФОРМЕ РЕЗЮМЕ ===== */
-let formWorks=[]; // [{id, title, category, desc, pendingPhotos:[]}]
+/* ===== РАБОТЫ В ФОРМЕ ===== */
+let formWorks=[];
 function addWorkForm(){
  const id=Date.now()+Math.random();
  formWorks.push({id,title:'',category:'',desc:'',pendingPhotos:[]});
@@ -661,10 +675,55 @@ async function renderFavorites(){const favs=getFavorites();const all=JSON.parse(
 
 const COLLS={
  jobs:{store:'antresol_jobs',label:'Вакансия',emptyTitle:'Пока нет вакансий',emptyText:'Нажмите «+», чтобы разместить первую вакансию.',fields:[{k:'title',l:'Название вакансии',ph:'Например: Дизайнер',req:true},{k:'company',l:'Компания',ph:'Название компании',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Зарплата (₽)',ph:'60000',type:'number',req:true},{k:'desc',l:'Описание',ph:'Обязанности, условия...',ta:true}],card:(i)=>`<div class="bd"><div class="ct">${i.company}</div><div class="nm">${i.title}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div></div>`,title:(i)=>i.title,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',showCity:true,hasPdf:false,hasAvatar:false,hasWorks:false},
- resumes:{store:'antresol_resumes',label:'Резюме',emptyTitle:'Пока нет резюме',emptyText:'Нажмите «+», чтобы разместить резюме.',fields:[{k:'name',l:'Имя',ph:'Иван',req:true},{k:'role',l:'Специальность',ph:'Например: Электрик',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Ожидаемая зарплата (₽)',ph:'50000',type:'number',req:true},{k:'about',l:'О себе',ph:'Опыт, навыки...',ta:true}],card:(i)=>{const av=i.avatarKey?`<div class="res-av" data-mkey-bg="${i.avatarKey}"></div>`:'';const worksCount=(i.works||[]).length;const worksBadge=worksCount?`<div class="sub">🎨 ${worksCount} работ</div>`:'';return av+`<div class="bd" style="padding-top:0"><div class="ct">${i.role}</div><div class="nm">${i.name}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div>${worksBadge}</div>`;},title:(i)=>i.name,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',showCity:true,hasPdf:true,hasAvatar:true,hasWorks:true}
+ resumes:{store:'antresol_resumes',label:'Резюме',emptyTitle:'Пока нет резюме',emptyText:'Нажмите «+», чтобы разместить резюме.',fields:[{k:'name',l:'Имя, фамилия, отчество',ph:'Иванов Иван Иванович',req:true},{k:'role',l:'Специальность',ph:'Например: Электрик',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Ожидаемая зарплата (₽)',ph:'50000',type:'number',req:true},{k:'about',l:'О себе',ph:'Опыт, навыки...',ta:true}],
+  card:(i)=>{
+   const name=i.name||'';
+   const initial=(name.trim()[0]||'👤').toUpperCase();
+   const cover=i.avatarKey?`<div class="res-cover" data-mkey-bg="${i.avatarKey}"></div>`:`<div class="res-cover res-cover-empty"><span>${initial}</span></div>`;
+   const works=i.works||[];
+   let strip='';
+   if(works.length){
+    const thumbs=works.map(w=>{
+     const first=(w.photoKeys||[])[0];
+     const extra=(w.photoKeys||[]).length-1;
+     const inner=first?`<img data-mkey="${first}" alt="">`:`<div class="strip-empty">🎨</div>`;
+     const badge=extra>0?`<span class="strip-badge">+${extra}</span>`:'';
+     return `<div class="strip-item">${inner}${badge}</div>`;
+    }).join('');
+    strip=`<div class="res-strip">${thumbs}</div>`;
+   }
+   return cover+`<div class="res-body">
+    <div class="res-name">${name}</div>
+    <div class="res-meta">${i.role||''}${i.city?' · 📍 '+i.city:''}</div>
+    <div class="res-salary">${Number(i.salary).toLocaleString('ru-RU')} ₽</div>
+    ${strip}
+    ${works.length?`<div class="res-works-count">🎨 ${pluralWorks(works.length)}</div>`:''}
+   </div>`;
+  },
+  title:(i)=>i.name,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',showCity:true,hasPdf:true,hasAvatar:true,hasWorks:true}
 };
 function setTab(t){currentTab=t;document.querySelectorAll('#s-jobs .chip').forEach(c=>c.classList.toggle('on',c.dataset.col===t));renderCollection();}
-async function renderCollection(){const cfg=COLLS[currentTab];const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const grid=document.getElementById('col-grid');const empty=document.getElementById('col-empty');grid.innerHTML='';document.getElementById('col-count').textContent=s.length+' записей';document.getElementById('col-empty-title').textContent=cfg.emptyTitle;document.getElementById('col-empty-text').textContent=cfg.emptyText;if(!s.length){empty.style.display='block';return;}empty.style.display='none';s.forEach(item=>{const card=document.createElement('div');card.className='card';card.onclick=()=>openItemDetail(currentTab,item.id);const del=(item.photoKeys||item.avatarKey)?`<button class="del" onclick="event.stopPropagation();deleteItem('${currentTab}',${item.id})">✕</button>`:'';card.innerHTML=del+cfg.card(item);grid.appendChild(card);});hydrate(grid);}
+async function renderCollection(){
+ const cfg=COLLS[currentTab];
+ const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');
+ const grid=document.getElementById('col-grid');
+ const empty=document.getElementById('col-empty');
+ grid.innerHTML='';
+ document.getElementById('col-count').textContent=s.length+' записей';
+ document.getElementById('col-empty-title').textContent=cfg.emptyTitle;
+ document.getElementById('col-empty-text').textContent=cfg.emptyText;
+ if(!s.length){empty.style.display='block';return;}
+ empty.style.display='none';
+ s.forEach(item=>{
+  const card=document.createElement('div');
+  card.className=(currentTab==='resumes')?'card res-full':'card';
+  card.onclick=()=>openItemDetail(currentTab,item.id);
+  const del=(currentTab==='resumes'||item.photoKeys||item.avatarKey)?`<button class="del" onclick="event.stopPropagation();deleteItem('${currentTab}',${item.id})">✕</button>`:'';
+  card.innerHTML=del+cfg.card(item);
+  grid.appendChild(card);
+ });
+ hydrate(grid);
+}
 
 function deleteItem(type,id){if(!confirm('Удалить запись?'))return;const cfg=COLLS[type];let s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const it=s.find(x=>x.id===id);if(it){deleteMediaList(it.photoKeys);if(it.avatarKey)deleteMedia(it.avatarKey);if(it.works)it.works.forEach(w=>deleteMediaList(w.photoKeys));}s=s.filter(x=>x.id!==id);localStorage.setItem(cfg.store,JSON.stringify(s));if(cfg.hasPdf)deletePdf(type+'_'+id);renderCollection();}
 
@@ -688,7 +747,6 @@ async function openItemDetail(type,id){
  if(cfg.hasPdf&&item.hasPdf){document.getElementById('di-pdf-btn').onclick=()=>openPdfViewer(id);pdfBtnWrap.style.display='block';}else pdfBtnWrap.style.display='none';
  const cb=document.getElementById('di-contact-block');
  if(item.contacts&&item.contacts.length){renderContactButtons(item.contacts,'di-contact-buttons');cb.style.display='block';}else cb.style.display='none';
- // Работы (только для резюме)
  const worksSection=document.getElementById('di-works');
  const worksList=document.getElementById('di-works-list');
  const worksCount=document.getElementById('di-works-count');
