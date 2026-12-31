@@ -47,7 +47,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .card .ph{height:130px;overflow:hidden;position:relative;background:var(--surf2)}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .card .ph .badge{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 7px;border-radius:8px;z-index:2}
-.card .star-btn{position:absolute;top:6px;right:36px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;font-size:16px;padding:0}
+.card .nail-btn{position:absolute;top:6px;right:36px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:4px}
 .card .del{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:none;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
 .card .bd{padding:11px}
 .card .ct{font-size:10px;letter-spacing:1px;color:var(--mu);text-transform:uppercase}
@@ -57,9 +57,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .card .loc{font-size:11px;color:var(--mu);margin-top:4px;display:flex;align-items:center;gap:4px}
 .card.shake{animation:shake .35s ease-in-out}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
-.star-icon{font-size:18px;display:block}
-.star-icon.hit{animation:starHit .4s ease-out}
-@keyframes starHit{0%{transform:scale(0) rotate(-180deg);opacity:0}60%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.nail-icon{width:18px;height:18px;display:block}
+.nail-icon.hit{animation:nailHit .4s ease-out}
+@keyframes nailHit{0%{transform:translateY(-18px) rotate(-20deg);opacity:0}60%{transform:translateY(2px) rotate(3deg)}100%{transform:translateY(0) rotate(0);opacity:1}}
 .ad{background:var(--surf2);border:1px dashed var(--bd);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
 .ad .tg{font-size:9px;letter-spacing:1px;color:var(--mu);text-transform:uppercase;border:1px solid var(--bd);border-radius:6px;padding:2px 6px;align-self:flex-start}
 .ad b{font-family:'Playfair Display',serif;font-size:15px;margin-top:8px}
@@ -136,6 +136,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .detail-location{background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:16px}
 .detail-location .addr{font-size:14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:8px}
 .detail-location .map{width:100%;height:150px;border-radius:8px;border:1px solid var(--bd)}
+.detail-city{font-size:14px;color:var(--mu);margin-bottom:16px;display:flex;align-items:center;gap:6px}
 .contact-block{margin-bottom:16px}
 .contact-block .ttl{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
 .contact-btn{display:flex;align-items:center;gap:10px;width:100%;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px;text-decoration:none;color:#fff}
@@ -154,12 +155,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .detail-actions .btn{flex:1;max-width:none}
 .btn-secondary{background:var(--surf);color:var(--tx);border:1px solid var(--bd)}
 .btn-fav-active{background:var(--fav);color:#fff}
-.file-block{background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
-.file-block .fi{font-size:28px}
-.file-block .fn{flex:1;font-size:14px;font-weight:600;word-break:break-all}
-.file-block .fb{background:var(--ac);color:#1a1512;border:none;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--cr);color:var(--crt);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;z-index:99;box-shadow:0 8px 20px rgba(0,0,0,.4);opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
+.portfolio-section{margin-top:20px;padding-top:16px;border-top:1px solid var(--bd)}
+.portfolio-section .ttl{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.portfolio-grid .card{cursor:pointer}
 </style>
 </head>
 <body>
@@ -190,9 +191,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <div class="pc"><div class="av"></div><div><div class="nm">ANV</div><div class="lc">📍 Sahkalin</div><div class="gs">Гостевой режим</div></div></div>
  <button class="ob">✎ Редактировать профиль</button>
  <span class="la">Войти в аккаунт или зарегистрироваться</span>
- <div class="pt"><button class="on" id="pt-listings" onclick="setProfTab('listings')">Мои объявления</button><button id="pt-fav" onclick="setProfTab('fav')">⭐ Отложено в избранное</button></div>
+ <div class="pt"><button class="on" id="pt-listings" onclick="setProfTab('listings')">Мои объявления</button><button id="pt-fav" onclick="setProfTab('fav')">🔨 Приколочено</button></div>
  <div id="prof-listings-view"><div class="emp"><h2>У вас пока нет объявлений</h2><p>Разместите первую вещь, которая ищет нового хозяина.</p><button class="btn" onclick="go('s-add')">Подать объявление</button></div></div>
- <div id="prof-fav-view" style="display:none"><div class="grid" id="fav-grid"></div><div class="emp" id="fav-empty" style="display:none"><div class="bg">⭐</div><h2>Избранное пусто</h2><p>Нажимайте звёздочку на объявлениях, чтобы сохранить их здесь.</p><button class="btn" onclick="go('s-list')">Смотреть объявления</button></div></div>
+ <div id="prof-fav-view" style="display:none"><div class="grid" id="fav-grid"></div><div class="emp" id="fav-empty" style="display:none"><div class="bg">🔨</div><h2>Доска пуста</h2><p>Прикалывайте гвоздём объявления, чтобы сохранить их здесь.</p><button class="btn" onclick="go('s-list')">Смотреть объявления</button></div></div>
  <div class="rl">🛡 Политика конфиденциальности <span class="ar">›</span></div>
  <div class="cl">Выйти из гостевого режима</div>
 </section>
@@ -230,8 +231,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <div class="hrow"><button class="back" onclick="go('s-jobs')">‹</button><div class="form-title" id="add-item-title">Новая запись</div></div>
  <form id="add-item-form">
   <div class="form-group" id="item-photo-group" style="display:none"><label>Фото (до 5)</label><input type="file" id="item-photo" accept="image/*" multiple class="photo-input"><div class="prev-grid" id="item-photo-prev"></div></div>
-  <div class="form-group" id="item-doc-group" style="display:none"><label>Документ (PDF, DOC, DOCX, JPG, PNG)</label><input type="file" id="item-doc" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="photo-input"><div id="item-doc-info" style="margin-top:8px;font-size:13px;color:var(--mu)"></div></div>
   <div id="dyn-fields"></div>
+  <div class="form-group" id="item-author-group" style="display:none">
+   <label>Автор (резюме)</label>
+   <select id="item-author"></select>
+  </div>
   <div class="form-group"><label>Способы связи (Телефон + WhatsApp + Telegram по умолчанию)</label><div id="item-contacts-list"></div><button type="button" class="add-contact" onclick="addItemContactRow()">+ Добавить способ связи</button></div>
   <div class="form-actions"><button type="button" class="btn btn-cancel" onclick="go('s-jobs')">Отмена</button><button type="submit" class="btn">Сохранить</button></div>
  </form>
@@ -262,9 +266,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <div class="detail-info">
   <div class="detail-title" id="di-title"></div>
   <div class="detail-price" id="di-price"></div>
+  <div class="detail-city" id="di-city" style="display:none"></div>
   <div class="detail-desc" id="di-desc"></div>
-  <div id="di-file-block"></div>
   <div class="contact-block" id="di-contact-block" style="display:none"><div class="ttl">Связаться — выберите способ</div><div id="di-contact-buttons"></div></div>
+  <div class="portfolio-section" id="di-portfolio" style="display:none">
+   <div class="ttl">Работы автора</div>
+   <div class="portfolio-grid" id="di-portfolio-grid"></div>
+  </div>
  </div>
 </section>
 
@@ -289,14 +297,19 @@ function haversine(a,b,c,d){const R=6371e3,f1=a*Math.PI/180,f2=c*Math.PI/180,df=
 function fmtDist(m){return m<1000?Math.round(m)+' м':(m/1000).toFixed(1)+' км';}
 async function detectLocation(){const btn=document.getElementById('geo-btn'),ic=document.getElementById('geo-icon'),tx=document.getElementById('geo-text'),inp=document.getElementById('f-location');btn.classList.add('loading');ic.textContent='⏳';tx.textContent='Определяю...';try{const pos=await new Promise((res,rej)=>{if(!navigator.geolocation){rej(new Error());return;}navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:10000});});userLat=pos.coords.latitude;userLon=pos.coords.longitude;const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLat}&lon=${userLon}&zoom=18&addressdetails=1`);const d=await r.json();inp.value=d.display_name||`${userLat.toFixed(5)}, ${userLon.toFixed(5)}`;ic.textContent='✅';tx.textContent='Местоположение определено';setTimeout(()=>{ic.textContent='📍';tx.textContent='Определить моё местоположение';},3000);}catch(e){ic.textContent='❌';tx.textContent='Не удалось. Разрешите геолокацию.';btn.classList.remove('loading');}}
 
-/* ===== ИЗБРАННОЕ (ЗВЁЗДОЧКА) ===== */
+function nailSVG(hit,animate){
+ const cls='nail-icon'+(hit?' hit':'')+(animate?' nail-hit':'');
+ const color=hit?'#e2915f':'#9c948c';
+ return `<svg class="${cls}" viewBox="0 0 24 24"><circle cx="12" cy="6" r="4" fill="${color}"/><rect x="11" y="10" width="2" height="10" fill="${color}"/><polygon points="10,20 14,20 12,24" fill="${color}"/></svg>`;
+}
+
 function getFavorites(){return JSON.parse(localStorage.getItem('antresol_favorites')||'[]');}
 function isFavorite(id){return getFavorites().includes(id);}
 function toggleFavorite(id){
  let favs=getFavorites();
  const wasFav=favs.includes(id);
- if(wasFav){favs=favs.filter(x=>x!==id);toast('Убрано из избранного');}
- else{favs.push(id);toast('⭐ Отложено в избранное');}
+ if(wasFav){favs=favs.filter(x=>x!==id);toast('Отколочено 🔩');}
+ else{favs.push(id);toast('Приколочено 🔨');}
  localStorage.setItem('antresol_favorites',JSON.stringify(favs));
  refreshFavUI();
  if(currentProfTab==='fav')renderFavorites();
@@ -306,11 +319,10 @@ function toggleFavorite(id){
 function refreshFavUI(){
  const btn=document.getElementById('detail-fav-btn');
  if(!btn||!currentDetailId)return;
- if(isFavorite(currentDetailId)){btn.innerHTML='<span class="star-icon hit">⭐</span> В избранном';btn.className='btn btn-fav-active';}
- else{btn.innerHTML='<span class="star-icon">☆</span> Отложить в избранное';btn.className='btn btn-secondary';}
+ if(isFavorite(currentDetailId)){btn.innerHTML=nailSVG(true)+' Приколочено';btn.className='btn btn-fav-active';}
+ else{btn.innerHTML=nailSVG(false)+' Приколотить';btn.className='btn btn-secondary';}
 }
 
-/* ===== КОНТАКТЫ ===== */
 const CCFG={
  phone:{name:'📞 Телефон',ph:'+7 (999) 123-45-67',btn:'Позвонить',cls:'btn-phone',icon:'📞',direct:true},
  whatsapp:{name:'💚 WhatsApp',ph:'+7 (999) 123-45-67',btn:'Написать в WhatsApp',cls:'btn-whatsapp',icon:'💚',direct:true},
@@ -334,68 +346,125 @@ function addDefaultContacts(){const list=document.getElementById('contacts-list'
 function addItemDefaultContacts(){const list=document.getElementById('item-contacts-list');list.innerHTML='';['phone','whatsapp','telegram'].forEach(type=>{const row=document.createElement('div');row.className='contact-row';row.innerHTML=`<select onchange="onContactType(this)">${Object.entries(CCFG).map(([k,v])=>`<option value="${k}" ${k===type?'selected':''}>${v.name}</option>`).join('')}</select><input type="text" class="c-val" placeholder="${CCFG[type].ph}"><button type="button" class="rm" onclick="this.parentNode.remove()">✕</button>`;list.appendChild(row);});}
 addDefaultContacts();addItemDefaultContacts();
 
-/* ===== ФАЙЛ РЕЗЮМЕ (IndexedDB) ===== */
-let itemDocFile=null;
-let itemDocName='';
-function openDocDB(){return new Promise((res,rej)=>{const r=indexedDB.open('antresol_docs',1);r.onupgradeneeded=e=>{e.target.result.createObjectStore('docs')};r.onsuccess=e=>res(e.target.result);r.onerror=e=>rej(e);});}
-function saveDoc(key,blob){return new Promise((res,rej)=>{openDocDB().then(db=>{const tx=db.transaction('docs','readwrite');tx.objectStore('docs').put(blob,key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});});}
-function getDoc(key){return new Promise((res,rej)=>{openDocDB().then(db=>{const tx=db.transaction('docs','readonly');const rq=tx.objectStore('docs').get(key);rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);});});}
-function delDoc(key){openDocDB().then(db=>{const tx=db.transaction('docs','readwrite');tx.objectStore('docs').delete(key);});}
-document.getElementById('item-doc').addEventListener('change',function(e){
- const f=e.target.files[0];if(!f)return;
- const info=document.getElementById('item-doc-info');
- const ext=f.name.split('.').pop().toLowerCase();
- if(!['pdf','doc','docx','jpg','jpeg','png'].includes(ext)){toast('Неподдерживаемый формат');this.value='';info.textContent='';itemDocFile=null;itemDocName='';return;}
- if(f.size>5*1024*1024){toast('Файл слишком большой (макс. 5 МБ)');this.value='';info.textContent='';itemDocFile=null;itemDocName='';return;}
- itemDocFile=f;itemDocName=f.name;
- info.textContent='📎 '+f.name+' ('+(f.size/1024).toFixed(1)+' КБ)';
-});
-
-/* ===== ТОВАРЫ ===== */
 let pendingPhotos=[];
 document.getElementById('f-photo').addEventListener('change',function(e){const files=[...e.target.files];if(!files.length)return;const box=document.getElementById('photo-prev');files.forEach(file=>{if(pendingPhotos.length>=5)return;const reader=new FileReader();reader.onload=ev=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const max=1280;let w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max}}else{if(h>max){w=w*max/h;h=max}}cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);const data=cv.toDataURL('image/jpeg',0.92);pendingPhotos.push(data);const im=document.createElement('img');im.src=data;box.appendChild(im);};img.src=ev.target.result;};reader.readAsDataURL(file);});});
 document.getElementById('add-form').addEventListener('submit',function(e){e.preventDefault();const title=document.getElementById('f-title').value.trim();const category=document.getElementById('f-category').value;const price=document.getElementById('f-price').value;const desc=document.getElementById('f-desc').value.trim();const location=document.getElementById('f-location').value.trim();const contacts=collectContacts('contacts-list');if(!title||!price){toast('Заполните название и цену');return;}if(contacts.length===0){toast('Добавьте способ связи');return;}const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');saved.unshift({id:Date.now(),title,category,price,desc,photos:pendingPhotos,location,lat:userLat,lon:userLon,contacts,date:Date.now()});try{localStorage.setItem('antresol_listings',JSON.stringify(saved));}catch(err){toast('Мало места. Удалите старые объявления.');return;}pendingPhotos=[];document.getElementById('photo-prev').innerHTML='';document.getElementById('f-photo').value='';document.getElementById('f-location').value='';addDefaultContacts();userLat=null;userLon=null;this.reset();loadListings();go('s-list');});
 function deleteListing(id){if(!confirm('Удалить объявление?'))return;let s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');s=s.filter(x=>x.id!==id);localStorage.setItem('antresol_listings',JSON.stringify(s));let favs=getFavorites();favs=favs.filter(x=>x!==id);localStorage.setItem('antresol_favorites',JSON.stringify(favs));loadListings();}
 function openListing(id){const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const item=s.find(x=>x.id===id);if(!item)return;currentDetailId=id;document.getElementById('detail-title').textContent=item.title;document.getElementById('detail-price').textContent=Number(item.price).toLocaleString('ru-RU')+' ₽';document.getElementById('detail-cat').textContent=item.category;document.getElementById('detail-desc').textContent=item.desc||'Описание не указано';const loc=document.getElementById('detail-location');if(item.location&&item.lat&&item.lon){document.getElementById('detail-addr').textContent=item.location;document.getElementById('detail-map').src=`https://www.openstreetmap.org/export/embed.html?bbox=${item.lon-0.005},${item.lat-0.003},${item.lon+0.005},${item.lat+0.003}&layer=mapnik&marker=${item.lat},${item.lon}`;loc.style.display='block';}else loc.style.display='none';const cb=document.getElementById('contact-block');if(item.contacts&&item.contacts.length){renderContactButtons(item.contacts,'contact-buttons');cb.style.display='block';}else cb.style.display='none';buildGallery(item.photos||[],'detail-gallery','gallery-dots');document.getElementById('detail-del-btn').onclick=()=>deleteListing(id);refreshFavUI();go('s-detail');}
 function buildGallery(photos,galleryId,dotsId){const g=document.getElementById(galleryId);g.querySelectorAll('img').forEach(i=>i.remove());const dots=document.getElementById(dotsId);dots.innerHTML='';currentGallery=[];photos.forEach((p,i)=>{const img=document.createElement('img');img.src=p;if(i===0)img.classList.add('active');g.insertBefore(img,dots);currentGallery.push(img);const d=document.createElement('div');d.className='gallery-dot'+(i===0?' active':'');d.onclick=()=>{currentGalleryIdx=i;galleryNav(0);};dots.appendChild(d);});currentGalleryIdx=0;}
-async function loadListings(){const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const grid=document.getElementById('listings-grid');const cl=document.getElementById('count-label');grid.innerHTML='';if(!userLat&&!userLon){try{const p=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:5000}));userLat=p.coords.latitude;userLon=p.coords.longitude;}catch(e){}}s.forEach(item=>{const card=document.createElement('div');card.className='card user-card';card.dataset.id=item.id;card.onclick=()=>openListing(item.id);const photos=item.photos||[];const first=photos[0];let media,badge='',loc='';if(first){media=`<img src="${first}" alt="">`;badge=photos.length>1?`<span class="badge">📷 ${photos.length}</span>`:'';}else media=`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">📦</div>`;if(item.lat&&item.lon&&userLat&&userLon)loc=`<div class="loc">📍 ${fmtDist(haversine(userLat,userLon,item.lat,item.lon))}</div>`;else if(item.location)loc=`<div class="loc">📍 ${item.location.split(',')[0]}</div>`;const star=isFavorite(item.id)?'<span class="star-icon hit">⭐</span>':'<span class="star-icon">☆</span>';card.innerHTML=`<button class="star-btn" onclick="event.stopPropagation();toggleFavorite(${item.id});loadListings();">${star}</button><button class="del" onclick="event.stopPropagation();deleteListing(${item.id})">✕</button><div class="ph">${media}${badge}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div>${loc}</div>`;grid.appendChild(card);});cl.textContent=`Найдено: ${3+s.length}`;}
+async function loadListings(){const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const grid=document.getElementById('listings-grid');const cl=document.getElementById('count-label');grid.innerHTML='';if(!userLat&&!userLon){try{const p=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:5000}));userLat=p.coords.latitude;userLon=p.coords.longitude;}catch(e){}}s.forEach(item=>{const card=document.createElement('div');card.className='card user-card';card.dataset.id=item.id;card.onclick=()=>openListing(item.id);const photos=item.photos||[];const first=photos[0];let media,badge='',loc='';if(first){media=`<img src="${first}" alt="">`;badge=photos.length>1?`<span class="badge">📷 ${photos.length}</span>`:'';}else media=`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">📦</div>`;if(item.lat&&item.lon&&userLat&&userLon)loc=`<div class="loc">📍 ${fmtDist(haversine(userLat,userLon,item.lat,item.lon))}</div>`;else if(item.location)loc=`<div class="loc">📍 ${item.location.split(',')[0]}</div>`;const favIcon=isFavorite(item.id)?nailSVG(true):nailSVG(false);card.innerHTML=`<button class="nail-btn" onclick="event.stopPropagation();toggleFavorite(${item.id});loadListings();">${favIcon}</button><button class="del" onclick="event.stopPropagation();deleteListing(${item.id})">✕</button><div class="ph">${media}${badge}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div>${loc}</div>`;grid.appendChild(card);});cl.textContent=`Найдено: ${3+s.length}`;}
 
-/* ===== ПРОФИЛЬ: ВКЛАДКИ ===== */
 function setProfTab(t){currentProfTab=t;document.getElementById('pt-listings').classList.toggle('on',t==='listings');document.getElementById('pt-fav').classList.toggle('on',t==='fav');document.getElementById('prof-listings-view').style.display=t==='listings'?'block':'none';document.getElementById('prof-fav-view').style.display=t==='fav'?'block':'none';if(t==='fav')renderFavorites();}
-function renderFavorites(){const favs=getFavorites();const all=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const grid=document.getElementById('fav-grid');const empty=document.getElementById('fav-empty');grid.innerHTML='';const items=all.filter(x=>favs.includes(x.id));if(!items.length){empty.style.display='block';return;}empty.style.display='none';items.forEach(item=>{const card=document.createElement('div');card.className='card';card.dataset.id=item.id;card.onclick=()=>openListing(item.id);const photos=item.photos||[];const first=photos[0];let media,badge='',loc='';if(first){media=`<img src="${first}" alt="">`;badge=photos.length>1?`<span class="badge">📷 ${photos.length}</span>`:'';}else media=`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">📦</div>`;card.innerHTML=`<button class="star-btn" onclick="event.stopPropagation();toggleFavorite(${item.id});renderFavorites();loadListings();"><span class="star-icon hit">⭐</span></button><div class="ph">${media}${badge}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div></div>`;grid.appendChild(card);});}
+function renderFavorites(){const favs=getFavorites();const all=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const grid=document.getElementById('fav-grid');const empty=document.getElementById('fav-empty');grid.innerHTML='';const items=all.filter(x=>favs.includes(x.id));if(!items.length){empty.style.display='block';return;}empty.style.display='none';items.forEach(item=>{const card=document.createElement('div');card.className='card';card.dataset.id=item.id;card.onclick=()=>openListing(item.id);const photos=item.photos||[];const first=photos[0];let media,badge='',loc='';if(first){media=`<img src="${first}" alt="">`;badge=photos.length>1?`<span class="badge">📷 ${photos.length}</span>`:'';}else media=`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">📦</div>`;card.innerHTML=`<button class="nail-btn" onclick="event.stopPropagation();toggleFavorite(${item.id});renderFavorites();loadListings();">${nailSVG(true)}</button><div class="ph">${media}${badge}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div></div>`;grid.appendChild(card);});}
 
-/* ===== КОЛЛЕКЦИИ ===== */
 const COLLS={
- jobs:{store:'antresol_jobs',label:'Вакансия',emptyTitle:'Пока нет вакансий',emptyText:'Нажмите «+», чтобы разместить первую вакансию.',fields:[{k:'title',l:'Название вакансии',ph:'Например: Дизайнер',req:true},{k:'company',l:'Компания',ph:'Название компании',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Зарплата (₽)',ph:'60000',type:'number',req:true},{k:'desc',l:'Описание',ph:'Обязанности, условия...',ta:true}],card:(i)=>`<div class="bd"><div class="ct">${i.company}</div><div class="nm">${i.title}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div></div>`,title:(i)=>i.title,sub:(i)=>i.company,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽'},
- resumes:{store:'antresol_resumes',label:'Резюме',emptyTitle:'Пока нет резюме',emptyText:'Нажмите «+», чтобы разместить резюме.',fields:[{k:'name',l:'Имя',ph:'Иван',req:true},{k:'role',l:'Специальность',ph:'Например: Электрик',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Ожидаемая зарплата (₽)',ph:'50000',type:'number',req:true},{k:'about',l:'О себе',ph:'Опыт, навыки...',ta:true}],card:(i)=>`<div class="bd"><div class="ct">${i.role}</div><div class="nm">${i.name}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div></div>`,title:(i)=>i.name,sub:(i)=>i.role,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',hasDoc:true},
- portfolio:{store:'antresol_portfolio',label:'Работа',emptyTitle:'Пока нет работ',emptyText:'Нажмите «+», чтобы добавить работу в портфолио.',photos:true,fields:[{k:'title',l:'Название работы',ph:'Например: Ремонт кухни',req:true},{k:'category',l:'Категория',ph:'Например: Отделка',req:true},{k:'desc',l:'Описание',ph:'Что сделано, материалы...',ta:true}],card:(i)=>{const f=(i.photos||[])[0];const ph=f?`<img src="${f}" alt="">`:`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">🎨</div>`;const b=(i.photos||[]).length>1?`<span class="badge">📷 ${i.photos.length}</span>`:'';return `<div class="ph">${ph}${b}</div><div class="bd"><div class="ct">${i.category}</div><div class="nm">${i.title}</div></div>`;},title:(i)=>i.title,sub:(i)=>i.category,price:(i)=>''}
+ jobs:{store:'antresol_jobs',label:'Вакансия',emptyTitle:'Пока нет вакансий',emptyText:'Нажмите «+», чтобы разместить первую вакансию.',fields:[{k:'title',l:'Название вакансии',ph:'Например: Дизайнер',req:true},{k:'company',l:'Компания',ph:'Название компании',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Зарплата (₽)',ph:'60000',type:'number',req:true},{k:'desc',l:'Описание',ph:'Обязанности, условия...',ta:true}],card:(i)=>`<div class="bd"><div class="ct">${i.company}</div><div class="nm">${i.title}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div></div>`,title:(i)=>i.title,sub:(i)=>i.company,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',showCity:true},
+ resumes:{store:'antresol_resumes',label:'Резюме',emptyTitle:'Пока нет резюме',emptyText:'Нажмите «+», чтобы разместить резюме.',fields:[{k:'name',l:'Имя',ph:'Иван',req:true},{k:'role',l:'Специальность',ph:'Например: Электрик',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Ожидаемая зарплата (₽)',ph:'50000',type:'number',req:true},{k:'about',l:'О себе',ph:'Опыт, навыки...',ta:true}],card:(i)=>`<div class="bd"><div class="ct">${i.role}</div><div class="nm">${i.name}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div></div>`,title:(i)=>i.name,sub:(i)=>i.role,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',showCity:true},
+ portfolio:{store:'antresol_portfolio',label:'Работа',emptyTitle:'Пока нет работ',emptyText:'Нажмите «+», чтобы добавить работу в портфолио.',photos:true,hasAuthor:true,fields:[{k:'title',l:'Название работы',ph:'Например: Ремонт кухни',req:true},{k:'category',l:'Категория',ph:'Например: Отделка',req:true},{k:'desc',l:'Описание',ph:'Что сделано, материалы...',ta:true}],card:(i)=>{const f=(i.photos||[])[0];const ph=f?`<img src="${f}" alt="">`:`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">🎨</div>`;const b=(i.photos||[]).length>1?`<span class="badge">📷 ${i.photos.length}</span>`:'';return `<div class="ph">${ph}${b}</div><div class="bd"><div class="ct">${i.category}</div><div class="nm">${i.title}</div></div>`;},title:(i)=>i.title,sub:(i)=>i.category,price:(i)=>'',showCity:false}
 };
 function setTab(t){currentTab=t;document.querySelectorAll('#s-jobs .chip').forEach(c=>c.classList.toggle('on',c.dataset.col===t));renderCollection();}
 function renderCollection(){const cfg=COLLS[currentTab];const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const grid=document.getElementById('col-grid');const empty=document.getElementById('col-empty');grid.innerHTML='';document.getElementById('col-count').textContent=s.length+' записей';document.getElementById('col-empty-title').textContent=cfg.emptyTitle;document.getElementById('col-empty-text').textContent=cfg.emptyText;if(!s.length){empty.style.display='block';return;}empty.style.display='none';s.forEach(item=>{const card=document.createElement('div');card.className='card';card.onclick=()=>openItemDetail(currentTab,item.id);const del=item.photos!==undefined?`<button class="del" onclick="event.stopPropagation();deleteItem('${currentTab}',${item.id})">✕</button>`:'';card.innerHTML=del+cfg.card(item);grid.appendChild(card);});}
-function deleteItem(type,id){if(!confirm('Удалить запись?'))return;const cfg=COLLS[type];let s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const item=s.find(x=>x.id===id);if(item&&item.docKey)delDoc(item.docKey);s=s.filter(x=>x.id!==id);localStorage.setItem(cfg.store,JSON.stringify(s));renderCollection();}
-async function openItemDetail(type,id){const cfg=COLLS[type];const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const item=s.find(x=>x.id===id);if(!item)return;currentDetailId=id;document.getElementById('di-cat').textContent=cfg.label;document.getElementById('di-title').textContent=cfg.title(item);const pr=document.getElementById('di-price');if(cfg.price(item)){pr.textContent=cfg.price(item);pr.style.display='block';}else pr.style.display='none';const desc=item.desc||item.about||'';document.getElementById('di-desc').textContent=desc||'Описание не указано';
- const fb=document.getElementById('di-file-block');fb.innerHTML='';
- if(item.docKey&&item.docName){
-  try{const blob=await getDoc(item.docKey);
-   if(blob){const url=URL.createObjectURL(blob);
-    fb.innerHTML=`<div class="file-block"><span class="fi">📄</span><span class="fn">${item.docName}</span><a class="fb" href="${url}" download="${item.docName}" target="_blank">Открыть</a></div>`;
-   }
-  }catch(e){}
- }else fb.style.display='none';
- const g=document.getElementById('di-gallery');if(item.photos&&item.photos.length){g.style.display='block';buildGallery(item.photos,'di-gallery','di-dots');}else g.style.display='none';
- const cb=document.getElementById('di-contact-block');if(item.contacts&&item.contacts.length){renderContactButtons(item.contacts,'di-contact-buttons');cb.style.display='block';}else cb.style.display='none';
- document.getElementById('di-del-btn').onclick=()=>deleteItem(type,id);go('s-detail-item');}
+function deleteItem(type,id){if(!confirm('Удалить запись?'))return;const cfg=COLLS[type];let s=JSON.parse(localStorage.getItem(cfg.store)||'[]');s=s.filter(x=>x.id!==id);localStorage.setItem(cfg.store,JSON.stringify(s));renderCollection();}
+function openItemDetail(type,id){
+ const cfg=COLLS[type];
+ const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');
+ const item=s.find(x=>x.id===id);
+ if(!item)return;
+ currentDetailId=id;
+ document.getElementById('di-cat').textContent=cfg.label;
+ document.getElementById('di-title').textContent=cfg.title(item);
+ const pr=document.getElementById('di-price');
+ if(cfg.price(item)){pr.textContent=cfg.price(item);pr.style.display='block';}else pr.style.display='none';
+ // Город
+ const cityEl=document.getElementById('di-city');
+ if(cfg.showCity&&item.city){cityEl.textContent='📍 '+item.city;cityEl.style.display='flex';}else cityEl.style.display='none';
+ // Описание
+ const desc=item.desc||item.about||'';
+ document.getElementById('di-desc').textContent=desc||'Описание не указано';
+ // Галерея
+ const g=document.getElementById('di-gallery');
+ if(item.photos&&item.photos.length){g.style.display='block';buildGallery(item.photos,'di-gallery','di-dots');}else g.style.display='none';
+ // Контакты
+ const cb=document.getElementById('di-contact-block');
+ if(item.contacts&&item.contacts.length){renderContactButtons(item.contacts,'di-contact-buttons');cb.style.display='block';}else cb.style.display='none';
+ // Портфолио автора (только для резюме)
+ const portSection=document.getElementById('di-portfolio');
+ const portGrid=document.getElementById('di-portfolio-grid');
+ if(type==='resumes'){
+  const portfolio=JSON.parse(localStorage.getItem('antresol_portfolio')||'[]');
+  const authorWorks=portfolio.filter(p=>p.authorId===id);
+  if(authorWorks.length){
+   portGrid.innerHTML='';
+   authorWorks.forEach(w=>{
+    const card=document.createElement('div');card.className='card';card.onclick=()=>openItemDetail('portfolio',w.id);
+    const f=(w.photos||[])[0];
+    const ph=f?`<img src="${f}" alt="">`:`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">🎨</div>`;
+    const b=(w.photos||[]).length>1?`<span class="badge">📷 ${w.photos.length}</span>`:'';
+    card.innerHTML=`<div class="ph">${ph}${b}</div><div class="bd"><div class="ct">${w.category}</div><div class="nm">${w.title}</div></div>`;
+    portGrid.appendChild(card);
+   });
+   portSection.style.display='block';
+  }else portSection.style.display='none';
+ }else portSection.style.display='none';
+ document.getElementById('di-del-btn').onclick=()=>deleteItem(type,id);
+ go('s-detail-item');
+}
 let itemPendingPhotos=[];
 document.getElementById('item-photo').addEventListener('change',function(e){const files=[...e.target.files];if(!files.length)return;const box=document.getElementById('item-photo-prev');files.forEach(file=>{if(itemPendingPhotos.length>=5)return;const reader=new FileReader();reader.onload=ev=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const max=1280;let w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max}}else{if(h>max){w=w*max/h;h=max}}cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);const data=cv.toDataURL('image/jpeg',0.92);itemPendingPhotos.push(data);const im=document.createElement('img');im.src=data;box.appendChild(im);};img.src=ev.target.result;};reader.readAsDataURL(file);});});
-function openAddForm(type){currentFormType=type;const cfg=COLLS[type];document.getElementById('add-item-title').textContent='Новая '+cfg.label.toLowerCase();const wrap=document.getElementById('dyn-fields');wrap.innerHTML='';cfg.fields.forEach(f=>{const req=f.req?'required':'';const id='dyn_'+f.k;if(f.ta){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><textarea id="${id}" placeholder="${f.ph}" ${req}></textarea></div>`);}else if(f.type==='number'){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="number" id="${id}" placeholder="${f.ph}" ${req}></div>`);}else{wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="text" id="${id}" placeholder="${f.ph}" ${req}></div>`);}});
+function openAddForm(type){
+ currentFormType=type;
+ const cfg=COLLS[type];
+ document.getElementById('add-item-title').textContent='Новая '+cfg.label.toLowerCase();
+ const wrap=document.getElementById('dyn-fields');
+ wrap.innerHTML='';
+ cfg.fields.forEach(f=>{
+  const req=f.req?'required':'';
+  const id='dyn_'+f.k;
+  if(f.ta){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><textarea id="${id}" placeholder="${f.ph}" ${req}></textarea></div>`);}
+  else if(f.type==='number'){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="number" id="${id}" placeholder="${f.ph}" ${req}></div>`);}
+  else{wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="text" id="${id}" placeholder="${f.ph}" ${req}></div>`);}
+ });
  document.getElementById('item-photo-group').style.display=cfg.photos?'block':'none';
- document.getElementById('item-doc-group').style.display=cfg.hasDoc?'block':'none';
- itemPendingPhotos=[];document.getElementById('item-photo-prev').innerHTML='';document.getElementById('item-photo').value='';
- itemDocFile=null;itemDocName='';document.getElementById('item-doc').value='';document.getElementById('item-doc-info').textContent='';
- addItemDefaultContacts();go('s-add-item');}
-document.getElementById('add-item-form').addEventListener('submit',async function(e){e.preventDefault();const cfg=COLLS[currentFormType];const obj={id:Date.now(),date:Date.now()};let ok=true;cfg.fields.forEach(f=>{const v=document.getElementById('dyn_'+f.k).value.trim();if(f.req&&!v){ok=false;toast('Заполните: '+f.l);}obj[f.k]=v;});const contacts=collectContacts('item-contacts-list');if(contacts.length===0){ok=false;toast('Добавьте способ связи');}if(cfg.photos)obj.photos=itemPendingPhotos;
- if(cfg.hasDoc&&itemDocFile){try{const key='doc_'+obj.id;await saveDoc(key,itemDocFile);obj.docKey=key;obj.docName=itemDocName;}catch(err){toast('Не удалось сохранить файл');ok=false;}}
- if(!ok)return;const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');s.unshift(obj);try{localStorage.setItem(cfg.store,JSON.stringify(s));}catch(err){toast('Мало места.');return;}this.reset();renderCollection();go('s-jobs');});
+ // Поле автора для портфолио
+ const authorGroup=document.getElementById('item-author-group');
+ if(cfg.hasAuthor){
+  const resumes=JSON.parse(localStorage.getItem('antresol_resumes')||'[]');
+  const sel=document.getElementById('item-author');
+  sel.innerHTML='<option value="">— Без автора —</option>'+resumes.map(r=>`<option value="${r.id}">${r.name} (${r.role})</option>`).join('');
+  authorGroup.style.display='block';
+ }else authorGroup.style.display='none';
+ itemPendingPhotos=[];
+ document.getElementById('item-photo-prev').innerHTML='';
+ document.getElementById('item-photo').value='';
+ addItemDefaultContacts();
+ go('s-add-item');
+}
+document.getElementById('add-item-form').addEventListener('submit',function(e){
+ e.preventDefault();
+ const cfg=COLLS[currentFormType];
+ const obj={id:Date.now(),date:Date.now()};
+ let ok=true;
+ cfg.fields.forEach(f=>{
+  const v=document.getElementById('dyn_'+f.k).value.trim();
+  if(f.req&&!v){ok=false;toast('Заполните: '+f.l);}
+  obj[f.k]=v;
+ });
+ const contacts=collectContacts('item-contacts-list');
+ if(contacts.length===0){ok=false;toast('Добавьте способ связи');}
+ obj.contacts=contacts; // ВАЖНО: сохраняем контакты!
+ if(cfg.hasAuthor){
+  const authorId=document.getElementById('item-author').value;
+  obj.authorId=authorId?Number(authorId):null;
+ }
+ if(cfg.photos)obj.photos=itemPendingPhotos;
+ if(!ok)return;
+ const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');
+ s.unshift(obj);
+ try{localStorage.setItem(cfg.store,JSON.stringify(s));}catch(err){toast('Мало места.');return;}
+ this.reset();
+ renderCollection();
+ go('s-jobs');
+});
 
 function shareListing(){const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const item=s.find(x=>x.id===currentDetailId);if(!item)return;const txt=`${item.title} — ${Number(item.price).toLocaleString('ru-RU')} ₽ (Антресоль.ка)`;if(navigator.share){navigator.share({title:'Антресоль.ка',text:txt}).catch(()=>{});}else copyContact(txt);}
 
