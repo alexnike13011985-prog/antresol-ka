@@ -384,7 +384,7 @@ const nav=document.getElementById('nav'),fab=document.getElementById('fab');
 const scr=['s-list','s-msg','s-prof','s-jobs','s-add','s-add-item','s-detail','s-detail-item'];
 let currentGallery=[],currentGalleryIdx=0,userLat=null,userLon=null,currentDetailId=null,currentDetailType=null,currentTab='jobs',currentFormType='jobs',currentProfTab='listings';
 let wgPhotos=[],wgIdx=0;
-let editId=null; // id редактируемой записи (null = создание)
+let editId=null;
 
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 function go(id){scr.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));fab.style.display=(id==='s-list')?'flex':'none';window.scrollTo(0,0);}
@@ -498,7 +498,7 @@ document.getElementById('item-avatar').addEventListener('change',function(e){con
 
 let currentPdfFile=null;
 document.getElementById('item-pdf').addEventListener('change',function(e){const file=e.target.files[0];if(!file)return;if(file.type!=='application/pdf'){toast('Только PDF');e.target.value='';return;}if(file.size>3*1024*1024){toast('Файл больше 3 МБ');e.target.value='';return;}currentPdfFile=file;document.getElementById('pdf-name').textContent=file.name;document.getElementById('pdf-size').textContent=(file.size/1024/1024).toFixed(2)+' МБ';});
-function removePdf(){currentPdfFile=null;document.getElementById('item-pdf').value='';document.getElementById('pdf-name').textContent='Нажмите, чтобы выбрать PDF';document.getElementById('pdf-size').textContent='';document.getElementById('pdf-remove').style.display='none';if(editId){/* пометка удаления при сохранении */ window._pdfRemoved=true;}}
+function removePdf(){currentPdfFile=null;document.getElementById('item-pdf').value='';document.getElementById('pdf-name').textContent='Нажмите, чтобы выбрать PDF';document.getElementById('pdf-size').textContent='';document.getElementById('pdf-remove').style.display='none';if(editId){window._pdfRemoved=true;}}
 
 /* ===== PDF через pdf.js (рендер внутри приложения) ===== */
 if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
@@ -514,13 +514,14 @@ async function openPdfViewer(resumeId){
   const pdf=await pdfjsLib.getDocument({data:buf}).promise;
   container.innerHTML='';
   const cw=container.clientWidth||360;
+  const zoom=2.5;
   for(let p=1;p<=pdf.numPages;p++){
    const page=await pdf.getPage(p);
    const vp0=page.getViewport({scale:1});
-   const scale=cw/vp0.width;
-   const vp=page.getViewport({scale});
+   const vp=page.getViewport({scale:(cw/vp0.width)*zoom});
    const canvas=document.createElement('canvas');
    canvas.width=vp.width;canvas.height=vp.height;
+   canvas.style.width='100%';canvas.style.height='auto';
    await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
    container.appendChild(canvas);
   }
@@ -549,9 +550,7 @@ async function renderWorkForms(){
    <div class="form-group"><label>Фото (до 10)</label><input type="file" accept="image/*" multiple class="photo-input wf-photo-in"><div class="prev-grid wf-prev"></div></div>`;
   list.appendChild(div);
   const prev=div.querySelector('.wf-prev');
-  // существующие фото
   for(const k of w.photoKeys){const data=await getMedia(k);if(data){const im=document.createElement('img');im.src=data;prev.appendChild(im);}}
-  // новые фото
   w.pendingPhotos.forEach(p=>{const im=document.createElement('img');im.src=p;prev.appendChild(im);});
   div.querySelector('.wf-title-in').oninput=e=>w.title=e.target.value;
   div.querySelector('.wf-cat-in').oninput=e=>w.category=e.target.value;
@@ -611,7 +610,6 @@ async function openItemDetail(type,id){
  go('s-detail-item');
 }
 
-/* ===== ФОРМА СОЗДАНИЯ / РЕДАКТИРОВАНИЯ ===== */
 function openAddForm(type){
  editId=null;window._pdfRemoved=false;
  currentFormType=type;const cfg=COLLS[type];
@@ -636,16 +634,12 @@ async function openEditForm(type,id){
  document.getElementById('item-pdf-group').style.display=cfg.hasPdf?'block':'none';
  document.getElementById('item-works-group').style.display=cfg.hasWorks?'block':'none';
  currentAvatar=null;currentPdfFile=null;
- // аватар
  if(cfg.hasAvatar&&item.avatarKey){const av=await getMedia(item.avatarKey);const p=document.getElementById('avatar-prev');if(av){p.style.backgroundImage=`url('${av}')`;p.style.display='block';}}else{document.getElementById('avatar-prev').style.display='none';}
  document.getElementById('item-avatar').value='';
- // pdf
  if(cfg.hasPdf&&item.hasPdf){document.getElementById('pdf-name').textContent=item.pdfName||'Документ загружен';document.getElementById('pdf-size').textContent='(можно заменить)';document.getElementById('pdf-remove').style.display='block';}else{document.getElementById('pdf-name').textContent='Нажмите, чтобы выбрать PDF';document.getElementById('pdf-size').textContent='';document.getElementById('pdf-remove').style.display='none';}
  document.getElementById('item-pdf').value='';
- // работы
  formWorks=(item.works||[]).map(w=>({id:w.id,title:w.title,category:w.category,desc:w.desc,photoKeys:(w.photoKeys||[]).slice(),pendingPhotos:[]}));
  renderWorkForms();
- // контакты
  const list=document.getElementById('item-contacts-list');list.innerHTML='';
  (item.contacts||[]).forEach(c=>{const row=document.createElement('div');row.className='contact-row';row.innerHTML=`<select onchange="onContactType(this)">${Object.entries(CCFG).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v.name}</option>`).join('')}</select><input type="text" class="c-val" placeholder="${CCFG[c.type]?CCFG[c.type].ph:''}" value="${c.value}"><button type="button" class="rm" onclick="this.parentNode.remove()">✕</button>`;list.appendChild(row);});
  go('s-add-item');
@@ -664,26 +658,22 @@ document.getElementById('add-item-form').addEventListener('submit',async functio
  const id=editId||Date.now();const obj={id,date:Date.now()};let ok=true;
  cfg.fields.forEach(f=>{const v=document.getElementById('dyn_'+f.k).value.trim();if(f.req&&!v){ok=false;toast('Заполните: '+f.l);}obj[f.k]=v;});
  const contacts=collectContacts('item-contacts-list');if(contacts.length===0){ok=false;toast('Добавьте способ связи');}obj.contacts=contacts;
- // аватар
  let s=JSON.parse(localStorage.getItem(cfg.store)||'[]');
  const old=editId?s.find(x=>x.id===id):null;
  if(cfg.hasAvatar){
   if(currentAvatar){obj.avatarKey='av_'+id;await saveMedia(obj.avatarKey,currentAvatar);if(old&&old.avatarKey&&old.avatarKey!==obj.avatarKey)deleteMedia(old.avatarKey);}
   else if(old&&old.avatarKey){obj.avatarKey=old.avatarKey;}
  }
- // pdf
  if(cfg.hasPdf){
   if(currentPdfFile){await savePdf('resumes_'+id,currentPdfFile);obj.hasPdf=true;obj.pdfName=currentPdfFile.name;}
   else if(window._pdfRemoved){obj.hasPdf=false;deletePdf('resumes_'+id);}
   else if(old&&old.hasPdf){obj.hasPdf=true;obj.pdfName=old.pdfName;}
   else obj.hasPdf=false;
  }
- // работы
  if(cfg.hasWorks){
   const works=[];
   for(const w of formWorks){if(!w.title.trim())continue;const keys=(w.photoKeys||[]).slice();for(let i=0;i<w.pendingPhotos.length;i++){const k='m_'+w.id+'_'+i;await saveMedia(k,w.pendingPhotos[i]);keys.push(k);}works.push({id:w.id,title:w.title.trim(),category:w.category.trim(),desc:w.desc.trim(),photoKeys:keys});}
   obj.works=works;
-  // чистим фото удалённых работ
   if(old&&old.works){const kept=new Set();works.forEach(w=>w.photoKeys.forEach(k=>kept.add(k)));old.works.forEach(ow=>{(ow.photoKeys||[]).forEach(k=>{if(!kept.has(k))deleteMedia(k);});});}
  }
  if(!ok)return;
