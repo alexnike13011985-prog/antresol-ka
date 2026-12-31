@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Антресоль.ка</title>
 <meta name="theme-color" content="#16110e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -19,13 +21,15 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .hrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .ibtn{width:42px;height:42px;border-radius:50%;background:var(--surf);border:1px solid var(--bd);color:var(--tx);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .back{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--tx);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.hero{position:relative;border-radius:18px;overflow:hidden;height:190px;margin-bottom:14px;background:linear-gradient(135deg,#4a6b50,#2f4a38 60%,#223024)}
-.hero .em{position:absolute;font-size:84px;left:18px;top:34px}
-.hero .em2{position:absolute;font-size:40px;right:22px;top:16px}
-.hero .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 60%)}
-.hero .tx{position:absolute;left:16px;bottom:14px;color:#fff}
+
+/* HERO с фото */
+.hero{position:relative;border-radius:18px;overflow:hidden;height:200px;margin-bottom:14px;background:#2f4a38}
+.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 60%);z-index:1}
+.hero .tx{position:absolute;left:16px;bottom:14px;color:#fff;z-index:2}
 .hero .tx h3{font-size:21px;font-weight:700}
 .hero .tx p{font-size:13px;opacity:.92;margin-top:3px}
+
 .jl{display:flex;align-items:center;gap:13px;background:var(--surf);border:1px solid var(--bd);border-radius:16px;padding:13px 15px;margin-bottom:14px;cursor:pointer}
 .jl .ic{width:44px;height:44px;border-radius:12px;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .jl .t{flex:1}.jl .t b{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;display:block}
@@ -42,13 +46,16 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .lh{display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px}
 .lh .so{color:var(--ac);font-weight:600;cursor:pointer}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* КАРТОЧКИ с фото */
 .card{background:var(--surf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer}
-.card .ph{height:128px;display:flex;align-items:center;justify-content:center;font-size:44px}
-.ph.a{background:linear-gradient(135deg,#3a5a40,#243a28)}.ph.b{background:linear-gradient(135deg,#6a7d5a,#455a3a)}.ph.c{background:linear-gradient(135deg,#3a3a44,#22222a)}.ph.d{background:linear-gradient(135deg,#7a5a3a,#4a3524)}
+.card .ph{height:130px;overflow:hidden;position:relative;background:var(--surf2)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .card .bd{padding:11px}
 .card .ct{font-size:10px;letter-spacing:1px;color:var(--mu);text-transform:uppercase}
 .card .nm{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin:4px 0 6px;line-height:1.2}
 .card .pr{color:var(--ac);font-weight:700;font-size:16px}
+
 .ad{background:var(--surf2);border:1px dashed var(--bd);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
 .ad .tg{font-size:9px;letter-spacing:1px;color:var(--mu);text-transform:uppercase;border:1px solid var(--bd);border-radius:6px;padding:2px 6px;align-self:flex-start}
 .ad b{font-family:'Playfair Display',serif;font-size:15px;margin-top:8px}
@@ -83,7 +90,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .tc .ic{font-size:20px}.tc .t{flex:1}.tc .t b{font-size:14px;font-weight:600;display:block}.tc .t span{font-size:12px;color:var(--mu)}
 .sw{width:48px;height:28px;border-radius:20px;background:var(--ac);position:relative;cursor:pointer;flex-shrink:0}
 .sw::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bg);top:3px;right:3px}
-.mi{width:200px;height:250px;border-radius:18px;margin:0 auto 20px;background:linear-gradient(160deg,#cfe0c8,#8aa888 50%,#3f5a44);display:flex;align-items:center;justify-content:center;font-size:60px}
+
+/* СООБЩЕНИЯ с фото */
+.mi{width:200px;height:250px;border-radius:18px;margin:0 auto 20px;overflow:hidden}
+.mi img{width:100%;height:100%;object-fit:cover;display:block}
+
 .fab{position:fixed;right:16px;bottom:92px;width:56px;height:56px;border-radius:16px;background:var(--ac);color:#1a1512;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.4);cursor:pointer;border:none;z-index:5}
 .bot{position:fixed;right:16px;bottom:92px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#6b4fd6,#2a1a5e);display:flex;align-items:center;justify-content:center;color:#c9b8ff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);border:1px solid #7a5fe0;z-index:5}
 .nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;height:74px;background:var(--bg);border-top:1px solid var(--bd);display:flex;z-index:6}
@@ -93,30 +104,61 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 </style>
 </head>
 <body>
- <section class="screen on" id="s-list">
+
+<!-- ОБЪЯВЛЕНИЯ -->
+<section class="screen on" id="s-list">
  <div class="hrow"><div><div class="ht serif">Антресоль.ка</div><div class="hs">Доска объявлений</div></div><button class="ibtn">☀</button></div>
- <div class="hero"><span class="em">🚲</span><span class="em2">🪴</span><div class="sh"></div><div class="tx"><h3>Вещи ищут новых хозяев</h3><p>Бесплатная доска объявлений рядом с вами</p></div></div>
+ 
+ <!-- HERO с реальным фото -->
+ <div class="hero">
+  <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&q=80" alt="Велосипед на стене">
+  <div class="sh"></div>
+  <div class="tx"><h3>Вещи ищут новых хозяев</h3><p>Бесплатная доска объявлений рядом с вами</p></div>
+ </div>
+
  <div class="jl" onclick="go('s-jobs')"><div class="ic">💼</div><div class="t"><b>Вакансии и резюме</b><span>Найти работу или специалиста</span></div><div class="ar">›</div></div>
  <div class="srch"><div class="f">🔍<input placeholder="Что ищете?"></div><button class="fl">⚙</button></div>
  <div class="chips"><div class="chip on">Все</div><div class="chip">Электроника</div><div class="chip">Мебель</div><div class="chip">Транспорт</div><div class="chip">Услуги</div></div>
  <div class="lh"><span>Найдено: 7</span><span class="so">Сначала новые</span></div>
  <div class="grid">
-  <div class="card"><div class="ph a">🚲</div><div class="bd"><div class="ct">Транспорт</div><div class="nm">Городской велосипед</div><div class="pr">12 000 ₽</div></div></div>
+  
+  <!-- Карточка 1: Велосипед с фото -->
+  <div class="card">
+   <div class="ph"><img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=400&q=80" alt="Городской велосипед"></div>
+   <div class="bd"><div class="ct">Транспорт</div><div class="nm">Городской велосипед</div><div class="pr">12 000 ₽</div></div>
+  </div>
+
+  <!-- Реклама -->
   <div class="ad"><span class="tg">Реклама</span><div><b>Скидка 20% на доставку</b><p>Курьер по городу за 90 минут</p></div><span class="cta">Подробнее ›</span></div>
-  <div class="card"><div class="ph b">🛋️</div><div class="bd"><div class="ct">Мебель</div><div class="nm">Уютный двухместный диван</div><div class="pr">8 500 ₽</div></div></div>
-  <div class="card"><div class="ph c">📺</div><div class="bd"><div class="ct">Электроника</div><div class="nm">Телевизор 43″ Smart TV</div><div class="pr">21 000 ₽</div></div></div>
+
+  <!-- Карточка 2: Диван с фото -->
+  <div class="card">
+   <div class="ph"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt="Уютный диван"></div>
+   <div class="bd"><div class="ct">Мебель</div><div class="nm">Уютный двухместный диван</div><div class="pr">8 500 ₽</div></div>
+  </div>
+
+  <!-- Карточка 3: Телевизор с фото -->
+  <div class="card">
+   <div class="ph"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&q=80" alt="Телевизор"></div>
+   <div class="bd"><div class="ct">Электроника</div><div class="nm">Телевизор 43″ Smart TV</div><div class="pr">21 000 ₽</div></div>
+  </div>
  </div>
  <div class="ab"><span class="tg">Реклама</span><span>Разместите объявление в топе ленты</span></div>
 </section>
 
+<!-- СООБЩЕНИЯ -->
 <section class="screen" id="s-msg">
  <div class="hrow"><div class="ht serif">Сообщения</div></div>
  <div class="tc"><span class="ic">🔔</span><div class="t"><b>Уведомления о сообщениях</b><span>Локальные оповещения, когда приходит новый ответ</span></div><div class="sw"></div></div>
- <div class="mi">📮</div>
+ 
+ <!-- Почтовый ящик с фото -->
+ <div class="mi"><img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?w=400&q=80" alt="Почтовый ящик"></div>
+ 
  <div class="emp"><h2>Пока нет сообщений</h2><p>Напишите продавцу из объявления, и переписка появится здесь.</p><button class="btn" onclick="go('s-list')">Смотреть объявления</button></div>
  <div class="bot">🤖</div>
 </section>
 
+<!-- ПРОФИЛЬ -->
 <section class="screen" id="s-prof">
  <div class="hrow"><div class="ht serif">Профиль</div></div>
  <div class="pc"><div class="av"></div><div><div class="nm">ANV</div><div class="lc">📍 Sahkalin</div><div class="gs">Гостевой режим</div></div></div>
@@ -129,6 +171,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <div class="bot">🤖</div>
 </section>
 
+<!-- ВАКАНСИИ -->
 <section class="screen" id="s-jobs">
  <div class="hrow"><button class="back" onclick="go('s-list')">‹</button><div class="ht serif" style="font-size:23px">Вакансии и резюме</div><button class="back">+</button></div>
  <div class="seg"><button class="on">💼 Вакансии</button><button>📄 Резюме</button></div>
@@ -153,4 +196,4 @@ function go(id){scr.forEach(s=>document.getElementById(s).classList.toggle('on',
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.s));
 </script>
 </body>
-</html> 
+</html>
