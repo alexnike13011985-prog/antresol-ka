@@ -5,17 +5,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Антресоль.ка</title>
 <meta name="theme-color" content="#16110e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#16110e;color:#f4efe7;font-family:sans-serif;
-    display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}
-  h1{font-size:32px;margin-bottom:8px}
-  p{color:#9c948c}
+:root{--bg:#16110e;--surf:#211a16;--surf2:#2a221c;--bd:rgba(255,255,255,.09);--tx:#f4efe7;--mu:#9c948c;--ac:#e2915f;--ac2:#d97f4c;--cr:#f1ebdf;--crt:#2a2420;--gr:#5f8d6a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-width:440px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:78px}
+.serif{font-family:'Playfair Display',serif}
+.screen{display:none;padding:18px 16px}
+.screen.on{display:block}
+.ht{font-size:32px;font-weight:700;line-height:1.05}
+.hs{font-size:11px;letter-spacing:2px;color:var(--mu);text-transform:uppercase;margin-top:4px}
+.hrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ibtn{width:42px;height:42px;border-radius:50%;background:var(--surf);border:1px solid var(--bd);color:var(--tx);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.back{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--tx);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hero{position:relative;border-radius:18px;overflow:hidden;height:190px;margin-bottom:14px;background:linear-gradient(135deg,#4a6b50,#2f4a38 60%,#223024)}
+.hero .em{position:absolute;font-size:84px;left:18px;top:34px}
+.hero .em2{position:absolute;font-size:40px;right:22px;top:16px}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 60%)}
+.hero .tx{position:absolute;left:16px;bottom:14px;color:#fff}
+.hero .tx h3{font-size:21px;font-weight:700}
+.hero .tx p{font-size:13px;opacity:.92;margin-top:3px}
+.jl{display:flex;align-items:center;gap:13px;background:var(--surf);border:1px solid var(--bd);border-radius:16px;padding:13px 15px;margin-bottom:14px;cursor:pointer}
+.jl .ic{width:44px;height:44px;border-radius:12px;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.jl .t{flex:1}.jl .t b{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;display:block}
+.jl .t span{font-size:12px;color:var(--mu)}
+.jl .ar{color:var(--mu);font-size:20px}
+.srch{display:flex;gap:10px;margin-bottom:14px}
+.srch .f{flex:1;display:flex;align-items:center;gap:9px;background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:0 13px;height:50px;color:var(--mu)}
+.srch .f input{flex:1;background:none;border:none;outline:none;color:var(--tx);font-size:14px}
+.srch .fl{width:50px;height:50px;border-radius:14px;background:var(--cr);color:var(--crt);border:none;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:9px 15px;border-radius:12px;background:var(--surf);border:1px solid var(--bd);color:var(--tx);font-size:14px;cursor:pointer}
+.chip.on{background:var(--cr);color:var(--crt);border-color:var(--cr);font-weight:600}
+.lh{display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px}
+.lh .so{color:var(--ac);font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer}
+.card .ph{height:128px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.ph.a{background:linear-gradient(135deg,#3a5a40,#243a28)}.ph.b{background:linear-gradient(135deg,#6a7d5a,#455a3a)}.ph.c{background:linear-gradient(135deg,#3a3a44,#22222a)}.ph.d{background:linear-gradient(135deg,#7a5a3a,#4a3524)}
+.card .bd{padding:11px}
+.card .ct{font-size:10px;letter-spacing:1px;color:var(--mu);text-transform:uppercase}
+.card .nm{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin:4px 0 6px;line-height:1.2}
+.card .pr{color:var(--ac);font-weight:700;font-size:16px}
+.ad{background:var(--surf2);border:1px dashed var(--bd);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
+.ad .tg{font-size:9px;letter-spacing:1px;color:var(--mu);text-transform:uppercase;border:1px solid var(--bd);border-radius:6px;padding:2px 6px;align-self:flex-start}
+.ad b{font-family:'Playfair Display',serif;font-size:15px;margin-top:8px}
+.ad p{font-size:12px;color:var(--mu);margin-top:4px}
+.ad .cta{margin-top:10px;font-size:12px;color:var(--ac);font-weight:600}
+.ab{background:var(--surf2);border:1px dashed var(--bd);border-radius:14px;padding:12px 15px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ab .tg{font-size:9px;letter-spacing:1px;color:var(--mu);text-transform:uppercase}
+.ab span{font-size:13px;color:var(--mu)}
+.seg{display:flex;gap:10px;margin-bottom:14px}
+.seg button{flex:1;height:50px;border-radius:14px;border:1px solid var(--bd);background:var(--surf);color:var(--tx);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button.on{background:var(--cr);color:var(--crt);border-color:var(--cr)}
+.emp{text-align:center;padding:46px 16px}
+.emp .bg{font-size:54px;opacity:.5;margin-bottom:18px}
+.emp h2{font-family:'Playfair Display',serif;font-size:25px;font-weight:600;margin-bottom:10px}
+.emp p{color:var(--mu);font-size:14px;line-height:1.5;max-width:280px;margin:0 auto 20px}
+.btn{display:block;width:100%;max-width:280px;margin:0 auto;background:var(--ac);color:#1a1512;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
+.hint{font-size:13px;color:var(--mu);margin-bottom:12px}
+.pc{background:var(--surf);border:1px solid var(--bd);border-radius:18px;padding:16px;display:flex;gap:15px;align-items:center;margin-bottom:13px}
+.av{width:62px;height:62px;border-radius:50%;background:var(--surf2);flex-shrink:0}
+.pc .nm{font-family:'Playfair Display',serif;font-size:23px;font-weight:600}
+.pc .lc{font-size:13px;color:var(--mu);margin-top:2px}
+.pc .gs{font-size:13px;color:var(--ac);font-weight:600;margin-top:4px}
+.ob{width:100%;height:52px;border-radius:14px;border:1px solid var(--bd);background:var(--surf);color:var(--tx);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:13px}
+.la{display:block;text-align:center;color:var(--ac);font-size:14px;font-weight:600;margin-bottom:20px;cursor:pointer}
+.pt{display:flex;border-bottom:1px solid var(--bd);margin-bottom:22px}
+.pt button{flex:1;background:none;border:none;color:var(--mu);font-size:15px;font-weight:600;padding:12px 0;cursor:pointer;border-bottom:2px solid transparent}
+.pt button.on{color:var(--tx);border-bottom-color:var(--ac)}
+.rl{display:flex;align-items:center;gap:12px;padding:16px 2px;border-top:1px solid var(--bd);font-size:15px;font-weight:600;cursor:pointer}
+.rl .ar{margin-left:auto;color:var(--mu)}
+.cl{text-align:center;color:var(--mu);font-size:14px;font-weight:600;padding:14px;cursor:pointer}
+.tc{background:var(--surf);border:1px solid var(--bd);border-radius:16px;padding:14px 15px;display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.tc .ic{font-size:20px}.tc .t{flex:1}.tc .t b{font-size:14px;font-weight:600;display:block}.tc .t span{font-size:12px;color:var(--mu)}
+.sw{width:48px;height:28px;border-radius:20px;background:var(--ac);position:relative;cursor:pointer;flex-shrink:0}
+.sw::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bg);top:3px;right:3px}
+.mi{width:200px;height:250px;border-radius:18px;margin:0 auto 20px;background:linear-gradient(160deg,#cfe0c8,#8aa888 50%,#3f5a44);display:flex;align-items:center;justify-content:center;font-size:60px}
+.fab{position:fixed;right:16px;bottom:92px;width:56px;height:56px;border-radius:16px;background:var(--ac);color:#1a1512;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.4);cursor:pointer;border:none;z-index:5}
+.bot{position:fixed;right:16px;bottom:92px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#6b4fd6,#2a1a5e);display:flex;align-items:center;justify-content:center;color:#c9b8ff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);border:1px solid #7a5fe0;z-index:5}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;height:74px;background:var(--bg);border-top:1px solid var(--bd);display:flex;z-index:6}
+.nav button{flex:1;background:none;border:none;color:var(--mu);font-size:15px;cursor:pointer;position:relative;padding-top:18px;font-family:'Playfair Display',serif}
+.nav button.on{color:var(--tx);font-style:italic;font-weight:600}
+.nav button.on::after{content:"";position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:34px;height:2px;background:var(--gr);border-radius:2px}
 </style>
 </head>
 <body>
-  <div>
-    <h1>Антресоль.ка</h1>
-    <p>Каркас готов. Скоро здесь будет полноценное приложение.</p>
-  </div>
+ <section class="screen on" id="s-list">
+ <div class="hrow"><div><div class="ht serif">Антресоль.ка</div><div class="hs">Доска объявлений</div></div><button class="ibtn">☀</button></div>
+ <div class="hero"><span class="em">🚲</span><span class="em2">🪴</span><div class="sh"></div><div class="tx"><h3>Вещи ищут новых хозяев</h3><p>Бесплатная доска объявлений рядом с вами</p></div></div>
+ <div class="jl" onclick="go('s-jobs')"><div class="ic">💼</div><div class="t"><b>Вакансии и резюме</b><span>Найти работу или специалиста</span></div><div class="ar">›</div></div>
+ <div class="srch"><div class="f">🔍<input placeholder="Что ищете?"></div><button class="fl">⚙</button></div>
+ <div class="chips"><div class="chip on">Все</div><div class="chip">Электроника</div><div class="chip">Мебель</div><div class="chip">Транспорт</div><div class="chip">Услуги</div></div>
+ <div class="lh"><span>Найдено: 7</span><span class="so">Сначала новые</span></div>
+ <div class="grid">
+  <div class="card"><div class="ph a">🚲</div><div class="bd"><div class="ct">Транспорт</div><div class="nm">Городской велосипед</div><div class="pr">12 000 ₽</div></div></div>
+  <div class="ad"><span class="tg">Реклама</span><div><b>Скидка 20% на доставку</b><p>Курьер по городу за 90 минут</p></div><span class="cta">Подробнее ›</span></div>
+  <div class="card"><div class="ph b">🛋️</div><div class="bd"><div class="ct">Мебель</div><div class="nm">Уютный двухместный диван</div><div class="pr">8 500 ₽</div></div></div>
+  <div class="card"><div class="ph c">📺</div><div class="bd"><div class="ct">Электроника</div><div class="nm">Телевизор 43″ Smart TV</div><div class="pr">21 000 ₽</div></div></div>
+ </div>
+ <div class="ab"><span class="tg">Реклама</span><span>Разместите объявление в топе ленты</span></div>
+</section>
+
+<section class="screen" id="s-msg">
+ <div class="hrow"><div class="ht serif">Сообщения</div></div>
+ <div class="tc"><span class="ic">🔔</span><div class="t"><b>Уведомления о сообщениях</b><span>Локальные оповещения, когда приходит новый ответ</span></div><div class="sw"></div></div>
+ <div class="mi">📮</div>
+ <div class="emp"><h2>Пока нет сообщений</h2><p>Напишите продавцу из объявления, и переписка появится здесь.</p><button class="btn" onclick="go('s-list')">Смотреть объявления</button></div>
+ <div class="bot">🤖</div>
+</section>
+
+<section class="screen" id="s-prof">
+ <div class="hrow"><div class="ht serif">Профиль</div></div>
+ <div class="pc"><div class="av"></div><div><div class="nm">ANV</div><div class="lc">📍 Sahkalin</div><div class="gs">Гостевой режим</div></div></div>
+ <button class="ob">✎ Редактировать профиль</button>
+ <span class="la">Войти в аккаунт или зарегистрироваться</span>
+ <div class="pt"><button class="on">Мои объявления</button><button>Избранное</button></div>
+ <div class="emp"><h2>У вас пока нет объявлений</h2><p>Разместите первую вещь, которая ищет нового хозяина.</p><button class="btn">Подать объявление</button></div>
+ <div class="rl">🛡 Политика конфиденциальности <span class="ar">›</span></div>
+ <div class="cl">Выйти из гостевого режима</div>
+ <div class="bot">🤖</div>
+</section>
+
+<section class="screen" id="s-jobs">
+ <div class="hrow"><button class="back" onclick="go('s-list')">‹</button><div class="ht serif" style="font-size:23px">Вакансии и резюме</div><button class="back">+</button></div>
+ <div class="seg"><button class="on">💼 Вакансии</button><button>📄 Резюме</button></div>
+ <div class="srch" style="margin-bottom:12px"><div class="f" style="border-radius:14px">🔍<input placeholder="Должность, компания или город"></div></div>
+ <div class="hint">Вакансий пока нет</div>
+ <div class="ab" style="margin:0 0 18px"><span class="tg">Реклама</span><span>Ищете сотрудников? Разместите вакансию бесплатно</span></div>
+ <div class="emp"><div class="bg">💼</div><h2>Пока нет вакансий</h2><p>Разместите первую вакансию. Это бесплатно и займёт пару минут.</p><button class="btn">Разместить вакансию</button></div>
+ <div class="bot">🤖</div>
+</section>
+
+<button class="fab" id="fab">+</button>
+<nav class="nav" id="nav">
+ <button class="on" data-s="s-list">Объявления</button>
+ <button data-s="s-msg">Сообщения</button>
+ <button data-s="s-prof">Профиль</button>
+</nav>
+
+<script>
+const nav=document.getElementById('nav'),fab=document.getElementById('fab');
+const scr=['s-list','s-msg','s-prof','s-jobs'];
+function go(id){scr.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));fab.style.display=(id==='s-list')?'flex':'none';window.scrollTo(0,0)}
+nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+</script>
 </body>
-</html>
+</html> 
