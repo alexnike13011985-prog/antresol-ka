@@ -43,13 +43,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .lh{display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px}
 .lh .so{color:var(--ac);font-weight:600;cursor:pointer}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--surf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer;position:relative}
 .card .ph{height:130px;overflow:hidden;position:relative;background:var(--surf2)}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .card .bd{padding:11px}
 .card .ct{font-size:10px;letter-spacing:1px;color:var(--mu);text-transform:uppercase}
 .card .nm{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin:4px 0 6px;line-height:1.2}
 .card .pr{color:var(--ac);font-weight:700;font-size:16px}
+.card .del{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:none;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
 .ad{background:var(--surf2);border:1px dashed var(--bd);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
 .ad .tg{font-size:9px;letter-spacing:1px;color:var(--mu);text-transform:uppercase;border:1px solid var(--bd);border-radius:6px;padding:2px 6px;align-self:flex-start}
 .ad b{font-family:'Playfair Display',serif;font-size:15px;margin-top:8px}
@@ -93,8 +94,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .nav button{flex:1;background:none;border:none;color:var(--mu);font-size:15px;cursor:pointer;position:relative;padding-top:18px;font-family:'Playfair Display',serif}
 .nav button.on{color:var(--tx);font-style:italic;font-weight:600}
 .nav button.on::after{content:"";position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:34px;height:2px;background:var(--gr);border-radius:2px}
-
-/* ФОРМА ДОБАВЛЕНИЯ */
 .form-group{margin-bottom:16px}
 .form-group label{display:block;font-size:13px;color:var(--mu);margin-bottom:6px;font-weight:600}
 .form-group input,.form-group select,.form-group textarea{width:100%;background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px;color:var(--tx);font-size:15px;font-family:'Inter',sans-serif}
@@ -104,6 +103,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .form-actions{display:flex;gap:12px;margin-top:24px}
 .form-actions .btn{flex:1;max-width:none}
 .btn-cancel{background:var(--surf);color:var(--tx);border:1px solid var(--bd)}
+#photo-preview{max-height:200px;object-fit:cover;border-radius:12px;margin-top:10px}
+.photo-input{padding:10px!important}
 </style>
 </head>
 <body>
@@ -112,7 +113,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 <section class="screen on" id="s-list">
  <div class="hrow"><div><div class="ht serif">Антресоль.ка</div><div class="hs">Доска объявлений</div></div><button class="ibtn">☀</button></div>
  <div class="hero">
-  <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&q=80" alt="Велосипед на стене">
+  <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&q=80" alt="">
   <div class="sh"></div>
   <div class="tx"><h3>Вещи ищут новых хозяев</h3><p>Бесплатная доска объявлений рядом с вами</p></div>
  </div>
@@ -122,12 +123,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <div class="lh"><span id="count-label">Найдено: 3</span><span class="so">Сначала новые</span></div>
  <div class="grid" id="listings-grid">
   <div class="card">
-   <div class="ph"><img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=400&q=80" alt="Городской велосипед"></div>
+   <div class="ph"><img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=400&q=80" alt=""></div>
    <div class="bd"><div class="ct">Транспорт</div><div class="nm">Городской велосипед</div><div class="pr">12 000 ₽</div></div>
   </div>
   <div class="ad"><span class="tg">Реклама</span><div><b>Скидка 20% на доставку</b><p>Курьер по городу за 90 минут</p></div><span class="cta">Подробнее ›</span></div>
   <div class="card">
-   <div class="ph"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt="Уютный диван"></div>
+   <div class="ph"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt=""></div>
    <div class="bd"><div class="ct">Мебель</div><div class="nm">Уютный двухместный диван</div><div class="pr">8 500 ₽</div></div>
   </div>
  </div>
@@ -138,7 +139,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 <section class="screen" id="s-msg">
  <div class="hrow"><div class="ht serif">Сообщения</div></div>
  <div class="tc"><span class="ic">🔔</span><div class="t"><b>Уведомления о сообщениях</b><span>Локальные оповещения, когда приходит новый ответ</span></div><div class="sw"></div></div>
- <div class="mi"><img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?w=400&q=80" alt="Почтовый ящик"></div>
+ <div class="mi"><img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?w=400&q=80" alt=""></div>
  <div class="emp"><h2>Пока нет сообщений</h2><p>Напишите продавцу из объявления, и переписка появится здесь.</p><button class="btn" onclick="go('s-list')">Смотреть объявления</button></div>
  <div class="bot">🤖</div>
 </section>
@@ -171,6 +172,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 <section class="screen" id="s-add">
  <div class="hrow"><button class="back" onclick="go('s-list')">‹</button><div class="form-title">Новое объявление</div></div>
  <form id="add-form">
+  <div class="form-group">
+   <label>Фото товара</label>
+   <input type="file" id="f-photo" accept="image/*" capture="environment" class="photo-input">
+   <img id="photo-preview" style="display:none">
+  </div>
   <div class="form-group">
    <label>Название</label>
    <input type="text" id="f-title" placeholder="Например: Городской велосипед" required>
@@ -213,21 +219,30 @@ const scr=['s-list','s-msg','s-prof','s-jobs','s-add'];
 function go(id){scr.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));fab.style.display=(id==='s-list')?'flex':'none';window.scrollTo(0,0)}
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.s));
 
-// Загрузка сохранённых объявлений
-function loadListings(){
- const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
- const grid=document.getElementById('listings-grid');
- const countLabel=document.getElementById('count-label');
- saved.forEach(item=>{
-  const card=document.createElement('div');
-  card.className='card';
-  card.innerHTML=`<div class="ph" style="background:linear-gradient(135deg,#3a5a40,#243a28);display:flex;align-items:center;justify-content:center;font-size:48px">📦</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div></div>`;
-  grid.insertBefore(card,grid.firstChild);
- });
- countLabel.textContent=`Найдено: ${3+saved.length}`;
-}
+let photoBase64='';
+document.getElementById('f-photo').addEventListener('change',function(e){
+ const file=e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=function(ev){
+  const img=new Image();
+  img.onload=function(){
+   const canvas=document.createElement('canvas');
+   const maxDim=400;
+   let w=img.width,h=img.height;
+   if(w>h){if(w>maxDim){h=h*maxDim/w;w=maxDim}}
+   else{if(h>maxDim){w=w*maxDim/h;h=maxDim}}
+   canvas.width=w;canvas.height=h;
+   canvas.getContext('2d').drawImage(img,0,0,w,h);
+   photoBase64=canvas.toDataURL('image/jpeg',0.6);
+   const preview=document.getElementById('photo-preview');
+   preview.src=photoBase64;preview.style.display='block';
+  };
+  img.src=ev.target.result;
+ };
+ reader.readAsDataURL(file);
+});
 
-// Сохранение нового объявления
 document.getElementById('add-form').addEventListener('submit',function(e){
  e.preventDefault();
  const title=document.getElementById('f-title').value.trim();
@@ -236,12 +251,39 @@ document.getElementById('add-form').addEventListener('submit',function(e){
  const desc=document.getElementById('f-desc').value.trim();
  if(!title||!price)return;
  const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
- saved.unshift({title,category,price,desc,date:Date.now()});
- localStorage.setItem('antresol_listings',JSON.stringify(saved));
+ saved.unshift({title,category,price,desc,photo:photoBase64,date:Date.now()});
+ try{localStorage.setItem('antresol_listings',JSON.stringify(saved));}
+ catch(err){alert('Хранилище переполнено. Удали старые объявления.');return;}
+ photoBase64='';
+ document.getElementById('photo-preview').style.display='none';
+ document.getElementById('f-photo').value='';
  this.reset();
  loadListings();
  go('s-list');
 });
+
+function deleteListing(idx){
+ if(!confirm('Удалить объявление?'))return;
+ const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
+ saved.splice(idx,1);
+ localStorage.setItem('antresol_listings',JSON.stringify(saved));
+ loadListings();
+}
+
+function loadListings(){
+ const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
+ const grid=document.getElementById('listings-grid');
+ const countLabel=document.getElementById('count-label');
+ grid.querySelectorAll('.card.user-card').forEach(c=>c.remove());
+ saved.forEach((item,idx)=>{
+  const card=document.createElement('div');
+  card.className='card user-card';
+  const photoHtml=item.photo?`<img src="${item.photo}" alt="">`:`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">📦</div>`;
+  card.innerHTML=`<button class="del" onclick="deleteListing(${idx})">✕</button><div class="ph">${photoHtml}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div></div>`;
+  grid.insertBefore(card,grid.children[1]);
+ });
+ countLabel.textContent=`Найдено: ${3+saved.length}`;
+}
 
 loadListings();
 </script>
