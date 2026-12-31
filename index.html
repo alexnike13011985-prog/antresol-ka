@@ -194,6 +194,6 @@ const nav=document.getElementById('nav'),fab=document.getElementById('fab');
 const scr=['s-list','s-msg','s-prof','s-jobs'];
 function go(id){scr.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));fab.style.display=(id==='s-list')?'flex':'none';window.scrollTo(0,0)}
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.s));
-</script>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>
