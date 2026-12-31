@@ -51,6 +51,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .card .ct{font-size:10px;letter-spacing:1px;color:var(--mu);text-transform:uppercase}
 .card .nm{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin:4px 0 6px;line-height:1.2}
 .card .pr{color:var(--ac);font-weight:700;font-size:16px}
+.card .loc{font-size:11px;color:var(--mu);margin-top:4px;display:flex;align-items:center;gap:4px}
 .card .del{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:none;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
 .ad{background:var(--surf2);border:1px dashed var(--bd);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
 .ad .tg{font-size:9px;letter-spacing:1px;color:var(--mu);text-transform:uppercase;border:1px solid var(--bd);border-radius:6px;padding:2px 6px;align-self:flex-start}
@@ -67,8 +68,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .emp .bg{font-size:54px;opacity:.5;margin-bottom:18px}
 .emp h2{font-family:'Playfair Display',serif;font-size:25px;font-weight:600;margin-bottom:10px}
 .emp p{color:var(--mu);font-size:14px;line-height:1.5;max-width:280px;margin:0 auto 20px}
-.btn{display:block;width:100%;max-width:280px;margin:0 auto;background:var(--ac);color:#1a1512;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
-.btn:active{background:var(--ac2)}
+.btn{display:block;width:100%;max-width:280px;margin:0 auto;background:var(--ac);color:#1a1512;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn:active{opacity:.85}
 .hint{font-size:13px;color:var(--mu);margin-bottom:12px}
 .pc{background:var(--surf);border:1px solid var(--bd);border-radius:18px;padding:16px;display:flex;gap:15px;align-items:center;margin-bottom:13px}
 .av{width:62px;height:62px;border-radius:50%;background:var(--surf2);flex-shrink:0}
@@ -107,6 +108,38 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .photo-input{padding:10px!important;font-size:14px!important}
 .prev-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .prev-grid img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--bd)}
+.geo-btn{display:flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px;color:var(--tx);font-size:14px;cursor:pointer;width:100%;margin-top:8px}
+.geo-btn:active{background:var(--surf2)}
+.geo-btn.loading{opacity:.6}
+.detail-gallery{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;height:280px;background:var(--surf2)}
+.detail-gallery img{width:100%;height:100%;object-fit:cover;display:none}
+.detail-gallery img.active{display:block}
+.gallery-nav{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.gallery-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}
+.gallery-dot.active{background:#fff}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;border:none;font-size:18px;cursor:pointer;z-index:2}
+.gallery-arrow.prev{left:10px}
+.gallery-arrow.next{right:10px}
+.detail-info{padding:0 4px}
+.detail-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:8px}
+.detail-price{font-size:24px;color:var(--ac);font-weight:700;margin-bottom:12px}
+.detail-cat{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.detail-desc{font-size:15px;line-height:1.6;color:var(--tx);margin-bottom:20px}
+.detail-location{background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:16px}
+.detail-location .addr{font-size:14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:8px}
+.detail-location .map{width:100%;height:150px;border-radius:8px;border:1px solid var(--bd)}
+.detail-contact{background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:16px;text-align:center}
+.detail-contact .label{font-size:12px;color:var(--mu);margin-bottom:8px}
+.detail-contact .value{font-size:16px;font-weight:600;color:var(--tx);margin-bottom:12px;word-break:break-all}
+.detail-actions{display:flex;gap:10px;margin-top:20px}
+.detail-actions .btn{flex:1;max-width:none}
+.btn-secondary{background:var(--surf);color:var(--tx);border:1px solid var(--bd)}
+.btn-phone{background:var(--ac);color:#1a1512}
+.btn-vk{background:#0077FF;color:#fff}
+.btn-max{background:linear-gradient(135deg,#FF6B35,#F7931E);color:#fff}
+.btn-imo{background:#00BFFF;color:#fff}
+.btn-telegram{background:#2AABEE;color:#fff}
+.btn-whatsapp{background:#25D366;color:#fff}
 </style>
 </head>
 <body>
@@ -125,12 +158,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <div class="grid" id="listings-grid">
   <div class="card">
    <div class="ph"><img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=400&q=80" alt=""></div>
-   <div class="bd"><div class="ct">Транспорт</div><div class="nm">Городской велосипед</div><div class="pr">12 000 ₽</div></div>
+   <div class="bd"><div class="ct">Транспорт</div><div class="nm">Городской велосипед</div><div class="pr">12 000 ₽</div><div class="loc">📍 2.3 км</div></div>
   </div>
   <div class="ad"><span class="tg">Реклама</span><div><b>Скидка 20% на доставку</b><p>Курьер по городу за 90 минут</p></div><span class="cta">Подробнее ›</span></div>
   <div class="card">
    <div class="ph"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt=""></div>
-   <div class="bd"><div class="ct">Мебель</div><div class="nm">Уютный двухместный диван</div><div class="pr">8 500 ₽</div></div>
+   <div class="bd"><div class="ct">Мебель</div><div class="nm">Уютный двухместный диван</div><div class="pr">8 500 ₽</div><div class="loc">📍 5.1 км</div></div>
   </div>
  </div>
  <div class="ab"><span class="tg">Реклама</span><span>Разместите объявление в топе ленты</span></div>
@@ -196,11 +229,62 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
    <label>Описание</label>
    <textarea id="f-desc" placeholder="Состояние, особенности, причина продажи..."></textarea>
   </div>
+  <div class="form-group">
+   <label>Местоположение</label>
+   <input type="text" id="f-location" placeholder="Адрес появится автоматически" readonly>
+   <button type="button" class="geo-btn" id="geo-btn" onclick="detectLocation()">
+    <span id="geo-icon">📍</span>
+    <span id="geo-text">Определить моё местоположение</span>
+   </button>
+  </div>
+  <div class="form-group">
+   <label>Способ связи</label>
+   <select id="f-contact-type">
+    <option value="phone">📞 Прямой звонок</option>
+    <option value="vk">💬 VK Мессенджер</option>
+    <option value="max">🔶 MAX (новый от VK)</option>
+    <option value="imo">🔵 IMO</option>
+    <option value="telegram">✈️ Telegram</option>
+    <option value="whatsapp">💚 WhatsApp</option>
+   </select>
+  </div>
+  <div class="form-group">
+   <label id="contact-label">Номер телефона</label>
+   <input type="text" id="f-contact" placeholder="+7 (999) 123-45-67" required>
+  </div>
   <div class="form-actions">
    <button type="button" class="btn btn-cancel" onclick="go('s-list')">Отмена</button>
    <button type="submit" class="btn">Опубликовать</button>
   </div>
  </form>
+</section>
+
+<section class="screen" id="s-detail">
+ <div class="hrow"><button class="back" onclick="go('s-list')">‹</button><div class="ht serif" style="font-size:23px">Объявление</div><button class="back" id="detail-del-btn">🗑</button></div>
+ <div class="detail-gallery" id="detail-gallery">
+  <button class="gallery-arrow prev" onclick="galleryNav(-1)">‹</button>
+  <button class="gallery-arrow next" onclick="galleryNav(1)">›</button>
+  <div class="gallery-nav" id="gallery-dots"></div>
+ </div>
+ <div class="detail-info">
+  <div class="detail-cat" id="detail-cat"></div>
+  <div class="detail-title" id="detail-title"></div>
+  <div class="detail-price" id="detail-price"></div>
+  <div class="detail-location" id="detail-location" style="display:none">
+   <div class="addr">📍 <span id="detail-addr"></span></div>
+   <iframe class="map" id="detail-map" frameborder="0"></iframe>
+  </div>
+  <div class="detail-desc" id="detail-desc"></div>
+  <div class="detail-contact" id="detail-contact" style="display:none">
+   <div class="label" id="contact-method-label">Связаться с продавцом</div>
+   <div class="value" id="detail-contact-value"></div>
+   <a id="detail-contact-btn" class="btn" href="#" target="_blank">Связаться</a>
+  </div>
+  <div class="detail-actions">
+   <button class="btn btn-secondary">❤️ В избранное</button>
+   <button class="btn btn-secondary">📤 Поделиться</button>
+  </div>
+ </div>
 </section>
 
 <button class="fab" id="fab" onclick="go('s-add')">+</button>
@@ -212,9 +296,161 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 
 <script>
 const nav=document.getElementById('nav'),fab=document.getElementById('fab');
-const scr=['s-list','s-msg','s-prof','s-jobs','s-add'];
-function go(id){scr.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));fab.style.display=(id==='s-list')?'flex':'none';window.scrollTo(0,0)}
+const scr=['s-list','s-msg','s-prof','s-jobs','s-add','s-detail'];
+let currentGallery=[];
+let currentGalleryIdx=0;
+let userLat=null,userLon=null;
+
+function go(id){
+ scr.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));
+ nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+ fab.style.display=(id==='s-list')?'flex':'none';
+ window.scrollTo(0,0);
+}
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+
+function galleryNav(dir){
+ if(!currentGallery.length)return;
+ currentGalleryIdx=(currentGalleryIdx+dir+currentGallery.length)%currentGallery.length;
+ currentGallery.forEach((img,i)=>img.classList.toggle('active',i===currentGalleryIdx));
+ document.querySelectorAll('.gallery-dot').forEach((dot,i)=>dot.classList.toggle('active',i===currentGalleryIdx));
+}
+
+function haversine(lat1,lon1,lat2,lon2){
+ const R=6371e3;
+ const φ1=lat1*Math.PI/180,φ2=lat2*Math.PI/180;
+ const Δφ=(lat2-lat1)*Math.PI/180,Δλ=(lon2-lon1)*Math.PI/180;
+ const a=Math.sin(Δφ/2)**2+Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
+ return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function formatDistance(m){
+ if(m<1000)return Math.round(m)+' м';
+ return (m/1000).toFixed(1)+' км';
+}
+
+async function detectLocation(){
+ const btn=document.getElementById('geo-btn');
+ const icon=document.getElementById('geo-icon');
+ const text=document.getElementById('geo-text');
+ const input=document.getElementById('f-location');
+ btn.classList.add('loading');
+ icon.textContent='⏳';
+ text.textContent='Определяю...';
+ try{
+  const pos=await new Promise((res,rej)=>{
+   if(!navigator.geolocation){rej(new Error('Геолокация не поддерживается'));return;}
+   navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:10000});
+  });
+  userLat=pos.coords.latitude;
+  userLon=pos.coords.longitude;
+  const resp=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLat}&lon=${userLon}&zoom=18&addressdetails=1`);
+  const data=await resp.json();
+  const addr=data.display_name||`${userLat.toFixed(5)}, ${userLon.toFixed(5)}`;
+  input.value=addr;
+  icon.textContent='✅';
+  text.textContent='Местоположение определено';
+  setTimeout(()=>{icon.textContent='📍';text.textContent='Определить моё местоположение';},3000);
+ }catch(err){
+  icon.textContent='❌';
+  text.textContent='Не удалось определить. Разрешите доступ к геолокации.';
+  btn.classList.remove('loading');
+ }
+}
+
+const contactConfig={
+ phone:{label:'Номер телефона',placeholder:'+7 (999) 123-45-67',btnText:'📞 Позвонить',cls:'btn-phone'},
+ vk:{label:'Username или ID во VK',placeholder:'username или id123456',btnText:'💬 Написать во VK',cls:'btn-vk'},
+ max:{label:'Номер телефона или username в MAX',placeholder:'+7 (999) 123-45-67',btnText:'🔶 Написать в MAX',cls:'btn-max'},
+ imo:{label:'Номер телефона в IMO',placeholder:'+7 (999) 123-45-67',btnText:'🔵 Написать в IMO',cls:'btn-imo'},
+ telegram:{label:'Username в Telegram',placeholder:'@username',btnText:'✈️ Написать в Telegram',cls:'btn-telegram'},
+ whatsapp:{label:'Номер WhatsApp',placeholder:'+7 (999) 123-45-67',btnText:'💚 Написать в WhatsApp',cls:'btn-whatsapp'}
+};
+
+document.getElementById('f-contact-type').addEventListener('change',function(){
+ const cfg=contactConfig[this.value];
+ document.getElementById('contact-label').textContent=cfg.label;
+ document.getElementById('f-contact').placeholder=cfg.placeholder;
+});
+
+function buildContactLink(type,contact){
+ const c=contact.trim();
+ switch(type){
+  case 'phone': return {href:`tel:${c.replace(/[^0-9+]/g,'')}`,text:'📞 Позвонить',cls:'btn-phone'};
+  case 'vk': {
+   const u=c.replace(/^@/,'').replace(/^id/i,'');
+   return {href:`https://vk.me/${u}`,text:'💬 Написать во VK',cls:'btn-vk'};
+  }
+  case 'max': {
+   const digits=c.replace(/[^0-9]/g,'');
+   if(digits.length>=10) return {href:`https://max.ru/chat?phone=${digits}`,text:'🔶 Написать в MAX',cls:'btn-max'};
+   return {href:`https://max.ru/u/${c.replace(/^@/,'')}`,text:'🔶 Написать в MAX',cls:'btn-max'};
+  }
+  case 'imo': {
+   const digits=c.replace(/[^0-9]/g,'');
+   return {href:`https://www.imo.im/?phone=${digits}`,text:'🔵 Написать в IMO',cls:'btn-imo'};
+  }
+  case 'telegram': {
+   const u=c.replace(/^@/,'');
+   return {href:`https://t.me/${u}`,text:'✈️ Написать в Telegram',cls:'btn-telegram'};
+  }
+  case 'whatsapp': {
+   const digits=c.replace(/[^0-9]/g,'');
+   return {href:`https://wa.me/${digits}`,text:'💚 Написать в WhatsApp',cls:'btn-whatsapp'};
+  }
+ }
+ return {href:'#',text:'Связаться',cls:'btn-phone'};
+}
+
+function openListing(id){
+ const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
+ const item=saved.find(x=>x.id===id);
+ if(!item)return;
+ document.getElementById('detail-title').textContent=item.title;
+ document.getElementById('detail-price').textContent=Number(item.price).toLocaleString('ru-RU')+' ₽';
+ document.getElementById('detail-cat').textContent=item.category;
+ document.getElementById('detail-desc').textContent=item.desc||'Описание не указано';
+ const locDiv=document.getElementById('detail-location');
+ if(item.location&&item.lat&&item.lon){
+  document.getElementById('detail-addr').textContent=item.location;
+  document.getElementById('detail-map').src=`https://www.openstreetmap.org/export/embed.html?bbox=${item.lon-0.005},${item.lat-0.003},${item.lon+0.005},${item.lat+0.003}&layer=mapnik&marker=${item.lat},${item.lon}`;
+  locDiv.style.display='block';
+ }else{locDiv.style.display='none';}
+ const contactDiv=document.getElementById('detail-contact');
+ const contactValue=document.getElementById('detail-contact-value');
+ const contactBtn=document.getElementById('detail-contact-btn');
+ const methodLabel=document.getElementById('contact-method-label');
+ if(item.contactType&&item.contact){
+  const cfg=contactConfig[item.contactType]||contactConfig.phone;
+  const link=buildContactLink(item.contactType,item.contact);
+  methodLabel.textContent=`Связаться через ${cfg.label.split(' ')[0]}`;
+  contactValue.textContent=item.contact;
+  contactBtn.textContent=link.text;
+  contactBtn.href=link.href;
+  contactBtn.className='btn '+link.cls;
+  contactDiv.style.display='block';
+ }else{contactDiv.style.display='none';}
+ const gallery=document.getElementById('detail-gallery');
+ gallery.querySelectorAll('img').forEach(img=>img.remove());
+ const dots=document.getElementById('gallery-dots');
+ dots.innerHTML='';
+ currentGallery=[];
+ const photos=item.photos||[];
+ photos.forEach((photo,i)=>{
+  const img=document.createElement('img');
+  img.src=photo;
+  if(i===0)img.classList.add('active');
+  gallery.insertBefore(img,dots);
+  currentGallery.push(img);
+  const dot=document.createElement('div');
+  dot.className='gallery-dot'+(i===0?' active':'');
+  dot.onclick=()=>{currentGalleryIdx=i;galleryNav(0);};
+  dots.appendChild(dot);
+ });
+ currentGalleryIdx=0;
+ document.getElementById('detail-del-btn').onclick=()=>{if(confirm('Удалить объявление?')){deleteListing(id);go('s-list');}};
+ go('s-detail');
+}
 
 let pendingPhotos=[];
 document.getElementById('f-photo').addEventListener('change',function(e){
@@ -248,45 +484,65 @@ document.getElementById('add-form').addEventListener('submit',function(e){
  const category=document.getElementById('f-category').value;
  const price=document.getElementById('f-price').value;
  const desc=document.getElementById('f-desc').value.trim();
- if(!title||!price)return;
+ const location=document.getElementById('f-location').value.trim();
+ const contactType=document.getElementById('f-contact-type').value;
+ const contact=document.getElementById('f-contact').value.trim();
+ if(!title||!price||!contact)return;
  const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
- saved.unshift({id:Date.now(),title,category,price,desc,photos:pendingPhotos,date:Date.now()});
+ saved.unshift({id:Date.now(),title,category,price,desc,photos:pendingPhotos,location,lat:userLat,lon:userLon,contactType,contact,date:Date.now()});
  try{localStorage.setItem('antresol_listings',JSON.stringify(saved));}
  catch(err){alert('Мало места. Удали старые объявления.');return;}
  pendingPhotos=[];
  document.getElementById('photo-prev').innerHTML='';
  document.getElementById('f-photo').value='';
+ document.getElementById('f-location').value='';
+ document.getElementById('f-contact').value='';
+ userLat=null;userLon=null;
  this.reset();
  loadListings();
  go('s-list');
 });
 
 function deleteListing(id){
- if(!confirm('Удалить объявление?'))return;
  let saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
  saved=saved.filter(x=>x.id!==id);
  localStorage.setItem('antresol_listings',JSON.stringify(saved));
  loadListings();
 }
 
-function loadListings(){
+async function loadListings(){
  const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
  const grid=document.getElementById('listings-grid');
  const countLabel=document.getElementById('count-label');
  grid.querySelectorAll('.card.user-card').forEach(c=>c.remove());
+ if(!userLat&&!userLon){
+  try{
+   const pos=await new Promise((res,rej)=>{
+    navigator.geolocation.getCurrentPosition(res,rej,{timeout:5000});
+   });
+   userLat=pos.coords.latitude;userLon=pos.coords.longitude;
+  }catch(e){}
+ }
  saved.forEach(item=>{
   const card=document.createElement('div');
   card.className='card user-card';
+  card.onclick=()=>openListing(item.id);
   const photos=item.photos||[];
   const first=photos[0];
-  let mediaHtml,badge='';
+  let mediaHtml,badge='',locHtml='';
   if(first){
    mediaHtml=`<img src="${first}" alt="">`;
    badge=photos.length>1?`<span class="badge">📷 ${photos.length}</span>`:'';
   }else{
    mediaHtml=`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">📦</div>`;
   }
-  card.innerHTML=`<button class="del" onclick="deleteListing(${item.id})">✕</button><div class="ph">${mediaHtml}${badge}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div></div>`;
+  if(item.lat&&item.lon&&userLat&&userLon){
+   const dist=haversine(userLat,userLon,item.lat,item.lon);
+   locHtml=`<div class="loc">📍 ${formatDistance(dist)}</div>`;
+  }else if(item.location){
+   locHtml=`<div class="loc">📍 ${item.location.split(',')[0]}</div>`;
+  }
+  card.innerHTML=`<button class="del" onclick="event.stopPropagation();deleteListing(${item.id})">✕</button><div class="ph">${mediaHtml}${badge}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div>${locHtml}</div>`;
   grid.insertBefore(card,grid.children[1]);
  });
  countLabel.textContent=`Найдено: ${3+saved.length}`;
