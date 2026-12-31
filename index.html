@@ -9,6 +9,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{--bg:#16110e;--surf:#211a16;--surf2:#2a221c;--bd:rgba(255,255,255,.09);--tx:#f4efe7;--mu:#9c948c;--ac:#e2915f;--ac2:#d97f4c;--cr:#f1ebdf;--crt:#2a2420;--gr:#5f8d6a;--fav:#FFD700}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -168,7 +169,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .works-section{margin-top:20px;padding-top:16px;border-top:1px solid var(--bd)}
 .works-section .ttl{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .works-section .ttl .count{color:var(--ac)}
-/* ===== КАРУСЕЛЬ ПОРТФОЛИО ===== */
 .works-carousel{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .works-carousel::-webkit-scrollbar{display:none}
 .wc-item{flex:0 0 150px;scroll-snap-align:start;background:var(--surf);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
@@ -182,12 +182,15 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .pdf-viewer .header{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--bd)}
 .pdf-viewer .header h3{font-family:'Playfair Display',serif;font-size:18px}
 .pdf-viewer .close{width:36px;height:36px;border-radius:50%;background:var(--surf);border:1px solid var(--bd);color:var(--tx);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.pdf-viewer iframe{flex:1;width:100%;border:none;background:#fff}
+.pdf-pages{flex:1;overflow:auto;background:#2a221c;padding:10px;-webkit-touch-callout:none;user-select:none}
+.pdf-pages canvas{display:block;width:100%!important;height:auto!important;margin:0 auto 10px;border-radius:8px;background:#fff}
+.pdf-loading{text-align:center;padding:40px;color:var(--mu)}
 .pdf-upload{display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer}
 .pdf-upload .ic{font-size:24px}
 .pdf-upload .info{flex:1}
 .pdf-upload .info .name{font-size:14px;font-weight:600;color:var(--tx)}
 .pdf-upload .info .size{font-size:12px;color:var(--mu)}
+.pdf-remove{background:var(--surf2);border:1px solid var(--bd);color:#e07a5f;border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer;margin-top:8px;width:100%;text-align:center;display:none}
 .work-gallery{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;flex-direction:column}
 .work-gallery.on{display:flex}
 .work-gallery .wg-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--bd)}
@@ -290,6 +293,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
     </div>
    </div>
    <input type="file" id="item-pdf" accept="application/pdf" style="display:none">
+   <button type="button" class="pdf-remove" id="pdf-remove" onclick="removePdf()">✕ Убрать документ</button>
   </div>
   <div class="form-group" id="item-works-group" style="display:none">
    <label>Мои работы (портфолио, до 15)</label>
@@ -321,7 +325,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 
 <!-- ДЕТАЛИ ВАКАНСИИ/РЕЗЮМЕ -->
 <section class="screen" id="s-detail-item">
- <div class="hrow"><button class="back" onclick="go('s-jobs')">‹</button><div class="ht serif" style="font-size:23px" id="di-cat">Запись</div><button class="back" id="di-del-btn">🗑</button></div>
+ <div class="hrow"><button class="back" onclick="go('s-jobs')">‹</button><div class="ht serif" style="font-size:23px" id="di-cat">Запись</div><div style="display:flex;gap:8px"><button class="back" id="di-edit-btn">✎</button><button class="back" id="di-del-btn">🗑</button></div></div>
  <div class="di-avatar" id="di-avatar"></div>
  <div class="detail-info">
   <div class="detail-title" id="di-title"></div>
@@ -345,7 +349,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
   <h3 id="pdf-viewer-title">Документ</h3>
   <button class="close" onclick="closePdfViewer()">✕</button>
  </div>
- <iframe id="pdf-viewer-frame"></iframe>
+ <div class="pdf-pages" id="pdf-pages"></div>
 </div>
 
 <!-- ПРОСМОТР РАБОТЫ (ГАЛЕРЕЯ) -->
@@ -378,8 +382,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 <script>
 const nav=document.getElementById('nav'),fab=document.getElementById('fab');
 const scr=['s-list','s-msg','s-prof','s-jobs','s-add','s-add-item','s-detail','s-detail-item'];
-let currentGallery=[],currentGalleryIdx=0,userLat=null,userLon=null,currentDetailId=null,currentTab='jobs',currentFormType='jobs',currentProfTab='listings';
+let currentGallery=[],currentGalleryIdx=0,userLat=null,userLon=null,currentDetailId=null,currentDetailType=null,currentTab='jobs',currentFormType='jobs',currentProfTab='listings';
 let wgPhotos=[],wgIdx=0;
+let editId=null; // id редактируемой записи (null = создание)
 
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 function go(id){scr.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));fab.style.display=(id==='s-list')?'flex':'none';window.scrollTo(0,0);}
@@ -415,19 +420,15 @@ function starSVG(filled){const color=filled?'#FFD700':'#9c948c';return `<svg cla
 function getFavorites(){return JSON.parse(localStorage.getItem('antresol_favorites')||'[]');}
 function isFavorite(id){return getFavorites().includes(id);}
 function toggleFavorite(id){
- let favs=getFavorites();
- const wasFav=favs.includes(id);
- if(wasFav){favs=favs.filter(x=>x!==id);toast('Убрано из избранного');}
- else{favs.push(id);toast('⭐ Отложено в избранное');}
+ let favs=getFavorites();const wasFav=favs.includes(id);
+ if(wasFav){favs=favs.filter(x=>x!==id);toast('Убрано из избранного');}else{favs.push(id);toast('⭐ Отложено в избранное');}
  localStorage.setItem('antresol_favorites',JSON.stringify(favs));
- refreshFavUI();
- if(currentProfTab==='fav')renderFavorites();
+ refreshFavUI();if(currentProfTab==='fav')renderFavorites();
  const card=document.querySelector(`.card[data-id="${id}"]`);
  if(card&&!wasFav){card.classList.add('shake');setTimeout(()=>card.classList.remove('shake'),350);}
 }
 function refreshFavUI(){
- const btn=document.getElementById('detail-fav-btn');
- if(!btn||!currentDetailId)return;
+ const btn=document.getElementById('detail-fav-btn');if(!btn||!currentDetailId)return;
  if(isFavorite(currentDetailId)){btn.innerHTML=starSVG(true)+' В избранном';btn.className='btn btn-fav-active';}
  else{btn.innerHTML=starSVG(false)+' В избранное';btn.className='btn btn-secondary';}
 }
@@ -455,7 +456,7 @@ function addDefaultContacts(){const list=document.getElementById('contacts-list'
 function addItemDefaultContacts(){const list=document.getElementById('item-contacts-list');list.innerHTML='';['phone','whatsapp','telegram'].forEach(type=>{const row=document.createElement('div');row.className='contact-row';row.innerHTML=`<select onchange="onContactType(this)">${Object.entries(CCFG).map(([k,v])=>`<option value="${k}" ${k===type?'selected':''}>${v.name}</option>`).join('')}</select><input type="text" class="c-val" placeholder="${CCFG[type].ph}"><button type="button" class="rm" onclick="this.parentNode.remove()">✕</button>`;list.appendChild(row);});}
 addDefaultContacts();addItemDefaultContacts();
 
-/* ===== МЕДИА-ХРАНИЛИЩЕ ===== */
+/* ===== МЕДИА ===== */
 let mediaDB=null;
 function openMediaDB(){return new Promise((res,rej)=>{const req=indexedDB.open('antresol_media',1);req.onupgradeneeded=e=>{e.target.result.createObjectStore('media');};req.onsuccess=e=>{mediaDB=e.target.result;res();};req.onerror=e=>rej(e);});}
 function saveMedia(key,dataURL){return new Promise((res,rej)=>{const tx=mediaDB.transaction('media','readwrite');tx.objectStore('media').put(dataURL,key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
@@ -473,7 +474,7 @@ function deletePdf(id){if(!pdfDB)return;const tx=pdfDB.transaction('pdfs','readw
 async function hydrate(root){const nodes=[...root.querySelectorAll('[data-mkey],[data-mkey-bg]')];for(const n of nodes){const key=n.dataset.mkey||n.dataset.mkeyBg;const data=await getMedia(key);if(!data)continue;if(n.tagName==='IMG')n.src=data;else n.style.backgroundImage=`url('${data}')`;}}
 
 async function migrate(){
- if(localStorage.getItem('antresol_migrated_v4'))return;
+ if(localStorage.getItem('antresol_migrated_v5'))return;
  try{
   const L=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
   for(const it of L){if(Array.isArray(it.photos)){const keys=[];for(let i=0;i<it.photos.length;i++){const k='m_'+it.id+'_'+i;await saveMedia(k,it.photos[i]);keys.push(k);}it.photoKeys=keys;delete it.photos;}}
@@ -482,14 +483,8 @@ async function migrate(){
   for(const it of R){if(it.avatar){const k='av_'+it.id;await saveMedia(k,it.avatar);it.avatarKey=k;delete it.avatar;}}
   localStorage.setItem('antresol_resumes',JSON.stringify(R));
   const P=JSON.parse(localStorage.getItem('antresol_portfolio')||'[]');
-  if(P.length){
-   for(const w of P){
-    if(w.authorId){const resume=R.find(r=>r.id===w.authorId);if(resume){if(!resume.works)resume.works=[];const keys=[];if(Array.isArray(w.photos)){for(let i=0;i<w.photos.length;i++){const k='m_'+w.id+'_'+i;await saveMedia(k,w.photos[i]);keys.push(k);}}resume.works.push({id:w.id,title:w.title,category:w.category,desc:w.desc,photoKeys:keys});}}
-   }
-   localStorage.setItem('antresol_resumes',JSON.stringify(R));
-   localStorage.removeItem('antresol_portfolio');
-  }
-  localStorage.setItem('antresol_migrated_v4','1');
+  if(P.length){for(const w of P){if(w.authorId){const resume=R.find(r=>r.id===w.authorId);if(resume){if(!resume.works)resume.works=[];const keys=[];if(Array.isArray(w.photos)){for(let i=0;i<w.photos.length;i++){const k='m_'+w.id+'_'+i;await saveMedia(k,w.photos[i]);keys.push(k);}}resume.works.push({id:w.id,title:w.title,category:w.category,desc:w.desc,photoKeys:keys});}}}localStorage.setItem('antresol_resumes',JSON.stringify(R));localStorage.removeItem('antresol_portfolio');}
+  localStorage.setItem('antresol_migrated_v5','1');
  }catch(e){console.log('migrate fail',e);}
 }
 
@@ -503,21 +498,49 @@ document.getElementById('item-avatar').addEventListener('change',function(e){con
 
 let currentPdfFile=null;
 document.getElementById('item-pdf').addEventListener('change',function(e){const file=e.target.files[0];if(!file)return;if(file.type!=='application/pdf'){toast('Только PDF');e.target.value='';return;}if(file.size>3*1024*1024){toast('Файл больше 3 МБ');e.target.value='';return;}currentPdfFile=file;document.getElementById('pdf-name').textContent=file.name;document.getElementById('pdf-size').textContent=(file.size/1024/1024).toFixed(2)+' МБ';});
-async function openPdfViewer(resumeId){const blob=await getPdf('resumes_'+resumeId);if(!blob){toast('Документ не найден');return;}const url=URL.createObjectURL(blob);document.getElementById('pdf-viewer-frame').src=url;document.getElementById('pdf-viewer-title').textContent='Документ резюме';document.getElementById('pdf-viewer').classList.add('on');}
-function closePdfViewer(){document.getElementById('pdf-viewer').classList.remove('on');document.getElementById('pdf-viewer-frame').src='';}
+function removePdf(){currentPdfFile=null;document.getElementById('item-pdf').value='';document.getElementById('pdf-name').textContent='Нажмите, чтобы выбрать PDF';document.getElementById('pdf-size').textContent='';document.getElementById('pdf-remove').style.display='none';if(editId){/* пометка удаления при сохранении */ window._pdfRemoved=true;}}
 
-/* ===== РАБОТЫ В ФОРМЕ РЕЗЮМЕ (до 15) ===== */
+/* ===== PDF через pdf.js (рендер внутри приложения) ===== */
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+async function openPdfViewer(resumeId){
+ const blob=await getPdf('resumes_'+resumeId);
+ if(!blob){toast('Документ не найден');return;}
+ const container=document.getElementById('pdf-pages');
+ container.innerHTML='<div class="pdf-loading">Загрузка документа…</div>';
+ document.getElementById('pdf-viewer-title').textContent='Документ резюме';
+ document.getElementById('pdf-viewer').classList.add('on');
+ try{
+  const buf=await blob.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  container.innerHTML='';
+  const cw=container.clientWidth||360;
+  for(let p=1;p<=pdf.numPages;p++){
+   const page=await pdf.getPage(p);
+   const vp0=page.getViewport({scale:1});
+   const scale=cw/vp0.width;
+   const vp=page.getViewport({scale});
+   const canvas=document.createElement('canvas');
+   canvas.width=vp.width;canvas.height=vp.height;
+   await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+   container.appendChild(canvas);
+  }
+ }catch(e){container.innerHTML='<div class="pdf-loading">Не удалось отобразить документ</div>';}
+}
+function closePdfViewer(){document.getElementById('pdf-viewer').classList.remove('on');document.getElementById('pdf-pages').innerHTML='';}
+
+/* ===== РАБОТЫ В ФОРМЕ (до 15) ===== */
 let formWorks=[];
 function addWorkForm(){
  if(formWorks.length>=15){toast('Максимум 15 работ');return;}
  const id=Date.now()+Math.random();
- formWorks.push({id,title:'',category:'',desc:'',pendingPhotos:[]});
+ formWorks.push({id,title:'',category:'',desc:'',photoKeys:[],pendingPhotos:[]});
  renderWorkForms();
 }
-function removeWorkForm(idx){const w=formWorks[idx];deleteMediaList(w.photoKeys);formWorks.splice(idx,1);renderWorkForms();}
-function renderWorkForms(){
+function removeWorkForm(idx){formWorks.splice(idx,1);renderWorkForms();}
+async function renderWorkForms(){
  const list=document.getElementById('works-list');list.innerHTML='';
- formWorks.forEach((w,i)=>{
+ for(let i=0;i<formWorks.length;i++){
+  const w=formWorks[i];
   const div=document.createElement('div');div.className='work-form';
   div.innerHTML=`<div class="wf-title">Работа #${i+1} <button type="button" class="wc-del" onclick="removeWorkForm(${i})" style="float:right">✕</button></div>
    <div class="form-group"><label>Название</label><input type="text" class="wf-title-in" value="${w.title}" placeholder="Например: Ремонт кухни"></div>
@@ -526,12 +549,15 @@ function renderWorkForms(){
    <div class="form-group"><label>Фото (до 10)</label><input type="file" accept="image/*" multiple class="photo-input wf-photo-in"><div class="prev-grid wf-prev"></div></div>`;
   list.appendChild(div);
   const prev=div.querySelector('.wf-prev');
+  // существующие фото
+  for(const k of w.photoKeys){const data=await getMedia(k);if(data){const im=document.createElement('img');im.src=data;prev.appendChild(im);}}
+  // новые фото
   w.pendingPhotos.forEach(p=>{const im=document.createElement('img');im.src=p;prev.appendChild(im);});
   div.querySelector('.wf-title-in').oninput=e=>w.title=e.target.value;
   div.querySelector('.wf-cat-in').oninput=e=>w.category=e.target.value;
   div.querySelector('.wf-desc-in').oninput=e=>w.desc=e.target.value;
-  div.querySelector('.wf-photo-in').onchange=async e=>{const files=[...e.target.files];for(const file of files){if(w.pendingPhotos.length>=10)break;const data=await compressImage(file,1600,0.9);w.pendingPhotos.push(data);const im=document.createElement('img');im.src=data;prev.appendChild(im);}};
- });
+  div.querySelector('.wf-photo-in').onchange=async e=>{const files=[...e.target.files];for(const file of files){if(w.photoKeys.length+w.pendingPhotos.length>=10)break;const data=await compressImage(file,1600,0.9);w.pendingPhotos.push(data);const im=document.createElement('img');im.src=data;prev.appendChild(im);}};
+ }
 }
 
 /* ===== ТОВАРЫ ===== */
@@ -556,14 +582,16 @@ function setProfTab(t){currentProfTab=t;document.getElementById('pt-listings').c
 async function renderFavorites(){const favs=getFavorites();const all=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const grid=document.getElementById('fav-grid');const empty=document.getElementById('fav-empty');grid.innerHTML='';const items=all.filter(x=>favs.includes(x.id));if(!items.length){empty.style.display='block';return;}empty.style.display='none';items.forEach(item=>{const card=document.createElement('div');card.className='card';card.dataset.id=item.id;card.onclick=()=>openListing(item.id);const keys=item.photoKeys||[];const first=keys[0];let media,badge='';if(first){media=`<img data-mkey="${first}" alt="">`;badge=keys.length>1?`<span class="badge">📷 ${keys.length}</span>`:'';}else media=`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">📦</div>`;card.innerHTML=`<button class="star-btn" onclick="event.stopPropagation();toggleFavorite(${item.id});renderFavorites();loadListings();">${starSVG(true)}</button><div class="ph">${media}${badge}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div></div>`;grid.appendChild(card);});hydrate(grid);}
 
 const COLLS={
- jobs:{store:'antresol_jobs',label:'Вакансия',addTitle:'Новая вакансия',emptyTitle:'Пока нет вакансий',emptyText:'Нажмите «+», чтобы разместить первую вакансию.',fields:[{k:'title',l:'Название вакансии',ph:'Например: Дизайнер',req:true},{k:'company',l:'Компания',ph:'Название компании',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Зарплата (₽)',ph:'60000',type:'number',req:true},{k:'desc',l:'Описание',ph:'Обязанности, условия...',ta:true}],card:(i)=>`<div class="bd"><div class="ct">${i.company}</div><div class="nm">${i.title}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div></div>`,title:(i)=>i.title,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',showCity:true,hasPdf:false,hasAvatar:false,hasWorks:false},
- resumes:{store:'antresol_resumes',label:'Резюме',addTitle:'Новое резюме',emptyTitle:'Пока нет резюме',emptyText:'Нажмите «+», чтобы разместить резюме.',fields:[{k:'name',l:'Имя',ph:'Иван',req:true},{k:'role',l:'Специальность',ph:'Например: Электрик',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Ожидаемая зарплата (₽)',ph:'50000',type:'number',req:true},{k:'about',l:'О себе',ph:'Опыт, навыки...',ta:true}],card:(i)=>{const av=i.avatarKey?`<div class="res-av" data-mkey-bg="${i.avatarKey}"></div>`:'';const worksCount=(i.works||[]).length;const worksBadge=worksCount?`<div class="sub">🎨 ${worksCount} работ</div>`:'';return av+`<div class="bd" style="padding-top:0"><div class="ct">${i.role}</div><div class="nm">${i.name}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div>${worksBadge}</div>`;},title:(i)=>i.name,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',showCity:true,hasPdf:true,hasAvatar:true,hasWorks:true}
+ jobs:{store:'antresol_jobs',label:'Вакансия',addTitle:'Новая вакансия',editTitle:'Редактировать вакансию',emptyTitle:'Пока нет вакансий',emptyText:'Нажмите «+», чтобы разместить первую вакансию.',fields:[{k:'title',l:'Название вакансии',ph:'Например: Дизайнер',req:true},{k:'company',l:'Компания',ph:'Название компании',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Зарплата (₽)',ph:'60000',type:'number',req:true},{k:'desc',l:'Описание',ph:'Обязанности, условия...',ta:true}],card:(i)=>`<div class="bd"><div class="ct">${i.company}</div><div class="nm">${i.title}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div></div>`,title:(i)=>i.title,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',showCity:true,hasPdf:false,hasAvatar:false,hasWorks:false},
+ resumes:{store:'antresol_resumes',label:'Резюме',addTitle:'Новое резюме',editTitle:'Редактировать резюме',emptyTitle:'Пока нет резюме',emptyText:'Нажмите «+», чтобы разместить резюме.',fields:[{k:'name',l:'Имя',ph:'Иван',req:true},{k:'role',l:'Специальность',ph:'Например: Электрик',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Ожидаемая зарплата (₽)',ph:'50000',type:'number',req:true},{k:'about',l:'О себе',ph:'Опыт, навыки...',ta:true}],card:(i)=>{const av=i.avatarKey?`<div class="res-av" data-mkey-bg="${i.avatarKey}"></div>`:'';const worksCount=(i.works||[]).length;const worksBadge=worksCount?`<div class="sub">🎨 ${worksCount} работ</div>`:'';return av+`<div class="bd" style="padding-top:0"><div class="ct">${i.role}</div><div class="nm">${i.name}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div>${worksBadge}</div>`;},title:(i)=>i.name,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽',showCity:true,hasPdf:true,hasAvatar:true,hasWorks:true}
 };
 function setTab(t){currentTab=t;document.querySelectorAll('#s-jobs .chip').forEach(c=>c.classList.toggle('on',c.dataset.col===t));renderCollection();}
 async function renderCollection(){const cfg=COLLS[currentTab];const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const grid=document.getElementById('col-grid');const empty=document.getElementById('col-empty');grid.innerHTML='';document.getElementById('col-count').textContent=s.length+' записей';document.getElementById('col-empty-title').textContent=cfg.emptyTitle;document.getElementById('col-empty-text').textContent=cfg.emptyText;if(!s.length){empty.style.display='block';return;}empty.style.display='none';s.forEach(item=>{const card=document.createElement('div');card.className='card';card.onclick=()=>openItemDetail(currentTab,item.id);const del=(item.photoKeys||item.avatarKey)?`<button class="del" onclick="event.stopPropagation();deleteItem('${currentTab}',${item.id})">✕</button>`:'';card.innerHTML=del+cfg.card(item);grid.appendChild(card);});hydrate(grid);}
 function deleteItem(type,id){if(!confirm('Удалить запись?'))return;const cfg=COLLS[type];let s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const it=s.find(x=>x.id===id);if(it){deleteMediaList(it.photoKeys);if(it.avatarKey)deleteMedia(it.avatarKey);if(it.works)it.works.forEach(w=>deleteMediaList(w.photoKeys));}s=s.filter(x=>x.id!==id);localStorage.setItem(cfg.store,JSON.stringify(s));if(cfg.hasPdf)deletePdf(type+'_'+id);renderCollection();}
+
 async function openItemDetail(type,id){
- const cfg=COLLS[type];const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const item=s.find(x=>x.id===id);if(!item)return;currentDetailId=id;
+ const cfg=COLLS[type];const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const item=s.find(x=>x.id===id);if(!item)return;
+ currentDetailId=id;currentDetailType=type;
  document.getElementById('di-cat').textContent=cfg.label;
  document.getElementById('di-title').textContent=cfg.title(item);
  const pr=document.getElementById('di-price');if(cfg.price(item)){pr.textContent=cfg.price(item);pr.style.display='block';}else pr.style.display='none';
@@ -574,50 +602,98 @@ async function openItemDetail(type,id){
  const cb=document.getElementById('di-contact-block');if(item.contacts&&item.contacts.length){renderContactButtons(item.contacts,'di-contact-buttons');cb.style.display='block';}else cb.style.display='none';
  const worksSection=document.getElementById('di-works');const worksList=document.getElementById('di-works-list');const worksCount=document.getElementById('di-works-count');
  if(cfg.hasWorks&&item.works&&item.works.length){
-  worksList.innerHTML='';
-  const carousel=document.createElement('div');carousel.className='works-carousel';
-  item.works.forEach(w=>{
-   const first=w.photoKeys?w.photoKeys[0]:null;
-   const it=document.createElement('div');it.className='wc-item';
-   it.innerHTML=`<div class="wc-img">${first?`<img data-mkey="${first}" alt="">`:'<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px">🎨</div>'}</div><div class="wc-cap"><b>${w.title}</b><span>${w.category||''}${w.photoKeys?' · 📷'+w.photoKeys.length:''}</span></div>`;
-   it.onclick=()=>openWorkGallery(w);
-   carousel.appendChild(it);
-  });
-  worksList.appendChild(carousel);
-  worksCount.textContent='('+item.works.length+')';
-  worksSection.style.display='block';
-  hydrate(worksList);
+  worksList.innerHTML='';const carousel=document.createElement('div');carousel.className='works-carousel';
+  item.works.forEach(w=>{const first=w.photoKeys?w.photoKeys[0]:null;const it=document.createElement('div');it.className='wc-item';it.innerHTML=`<div class="wc-img">${first?`<img data-mkey="${first}" alt="">`:'<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px">🎨</div>'}</div><div class="wc-cap"><b>${w.title}</b><span>${w.category||''}${w.photoKeys?' · 📷'+w.photoKeys.length:''}</span></div>`;it.onclick=()=>openWorkGallery(w);carousel.appendChild(it);});
+  worksList.appendChild(carousel);worksCount.textContent='('+item.works.length+')';worksSection.style.display='block';hydrate(worksList);
  }else worksSection.style.display='none';
+ document.getElementById('di-edit-btn').onclick=()=>openEditForm(type,id);
  document.getElementById('di-del-btn').onclick=()=>deleteItem(type,id);
  go('s-detail-item');
 }
+
+/* ===== ФОРМА СОЗДАНИЯ / РЕДАКТИРОВАНИЯ ===== */
 function openAddForm(type){
+ editId=null;window._pdfRemoved=false;
  currentFormType=type;const cfg=COLLS[type];
  document.getElementById('add-item-title').textContent=cfg.addTitle;
- const wrap=document.getElementById('dyn-fields');wrap.innerHTML='';
- cfg.fields.forEach(f=>{const req=f.req?'required':'';const id='dyn_'+f.k;if(f.ta){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><textarea id="${id}" placeholder="${f.ph}" ${req}></textarea></div>`);}else if(f.type==='number'){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="number" id="${id}" placeholder="${f.ph}" ${req}></div>`);}else{wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="text" id="${id}" placeholder="${f.ph}" ${req}></div>`);}});
+ buildFields(cfg);
  document.getElementById('item-avatar-group').style.display=cfg.hasAvatar?'block':'none';
  document.getElementById('item-pdf-group').style.display=cfg.hasPdf?'block':'none';
  document.getElementById('item-works-group').style.display=cfg.hasWorks?'block':'none';
  currentAvatar=null;currentPdfFile=null;formWorks=[];
  document.getElementById('avatar-prev').style.display='none';document.getElementById('avatar-prev').style.backgroundImage='none';document.getElementById('item-avatar').value='';
- document.getElementById('pdf-name').textContent='Нажмите, чтобы выбрать PDF';document.getElementById('pdf-size').textContent='';document.getElementById('item-pdf').value='';
+ document.getElementById('pdf-name').textContent='Нажмите, чтобы выбрать PDF';document.getElementById('pdf-size').textContent='';document.getElementById('item-pdf').value='';document.getElementById('pdf-remove').style.display='none';
  renderWorkForms();addItemDefaultContacts();go('s-add-item');
 }
+async function openEditForm(type,id){
+ editId=id;window._pdfRemoved=false;
+ currentFormType=type;const cfg=COLLS[type];
+ const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const item=s.find(x=>x.id===id);if(!item)return;
+ document.getElementById('add-item-title').textContent=cfg.editTitle;
+ buildFields(cfg);
+ cfg.fields.forEach(f=>{const el=document.getElementById('dyn_'+f.k);if(el)el.value=item[f.k]||'';});
+ document.getElementById('item-avatar-group').style.display=cfg.hasAvatar?'block':'none';
+ document.getElementById('item-pdf-group').style.display=cfg.hasPdf?'block':'none';
+ document.getElementById('item-works-group').style.display=cfg.hasWorks?'block':'none';
+ currentAvatar=null;currentPdfFile=null;
+ // аватар
+ if(cfg.hasAvatar&&item.avatarKey){const av=await getMedia(item.avatarKey);const p=document.getElementById('avatar-prev');if(av){p.style.backgroundImage=`url('${av}')`;p.style.display='block';}}else{document.getElementById('avatar-prev').style.display='none';}
+ document.getElementById('item-avatar').value='';
+ // pdf
+ if(cfg.hasPdf&&item.hasPdf){document.getElementById('pdf-name').textContent=item.pdfName||'Документ загружен';document.getElementById('pdf-size').textContent='(можно заменить)';document.getElementById('pdf-remove').style.display='block';}else{document.getElementById('pdf-name').textContent='Нажмите, чтобы выбрать PDF';document.getElementById('pdf-size').textContent='';document.getElementById('pdf-remove').style.display='none';}
+ document.getElementById('item-pdf').value='';
+ // работы
+ formWorks=(item.works||[]).map(w=>({id:w.id,title:w.title,category:w.category,desc:w.desc,photoKeys:(w.photoKeys||[]).slice(),pendingPhotos:[]}));
+ renderWorkForms();
+ // контакты
+ const list=document.getElementById('item-contacts-list');list.innerHTML='';
+ (item.contacts||[]).forEach(c=>{const row=document.createElement('div');row.className='contact-row';row.innerHTML=`<select onchange="onContactType(this)">${Object.entries(CCFG).map(([k,v])=>`<option value="${k}" ${k===c.type?'selected':''}>${v.name}</option>`).join('')}</select><input type="text" class="c-val" placeholder="${CCFG[c.type]?CCFG[c.type].ph:''}" value="${c.value}"><button type="button" class="rm" onclick="this.parentNode.remove()">✕</button>`;list.appendChild(row);});
+ go('s-add-item');
+}
+function buildFields(cfg){
+ const wrap=document.getElementById('dyn-fields');wrap.innerHTML='';
+ cfg.fields.forEach(f=>{
+  const req=f.req?'required':'';const id='dyn_'+f.k;
+  if(f.ta){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><textarea id="${id}" placeholder="${f.ph}" ${req}></textarea></div>`);}
+  else if(f.type==='number'){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="number" id="${id}" placeholder="${f.ph}" ${req}></div>`);}
+  else{wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="text" id="${id}" placeholder="${f.ph}" ${req}></div>`);}
+ });
+}
 document.getElementById('add-item-form').addEventListener('submit',async function(e){
- e.preventDefault();const cfg=COLLS[currentFormType];const obj={id:Date.now(),date:Date.now()};let ok=true;
+ e.preventDefault();const cfg=COLLS[currentFormType];
+ const id=editId||Date.now();const obj={id,date:Date.now()};let ok=true;
  cfg.fields.forEach(f=>{const v=document.getElementById('dyn_'+f.k).value.trim();if(f.req&&!v){ok=false;toast('Заполните: '+f.l);}obj[f.k]=v;});
  const contacts=collectContacts('item-contacts-list');if(contacts.length===0){ok=false;toast('Добавьте способ связи');}obj.contacts=contacts;
- if(cfg.hasAvatar&&currentAvatar){await saveMedia('av_'+obj.id,currentAvatar);obj.avatarKey='av_'+obj.id;}
- if(cfg.hasPdf&&currentPdfFile){try{await savePdf('resumes_'+obj.id,currentPdfFile);obj.hasPdf=true;obj.pdfName=currentPdfFile.name;}catch(err){toast('Не удалось сохранить PDF');ok=false;}}else obj.hasPdf=false;
- if(cfg.hasWorks){const works=[];for(const w of formWorks){if(!w.title.trim())continue;const keys=[];for(let i=0;i<w.pendingPhotos.length;i++){await saveMedia('m_'+w.id+'_'+i,w.pendingPhotos[i]);keys.push('m_'+w.id+'_'+i);}works.push({id:w.id,title:w.title.trim(),category:w.category.trim(),desc:w.desc.trim(),photoKeys:keys});}obj.works=works;}
+ // аватар
+ let s=JSON.parse(localStorage.getItem(cfg.store)||'[]');
+ const old=editId?s.find(x=>x.id===id):null;
+ if(cfg.hasAvatar){
+  if(currentAvatar){obj.avatarKey='av_'+id;await saveMedia(obj.avatarKey,currentAvatar);if(old&&old.avatarKey&&old.avatarKey!==obj.avatarKey)deleteMedia(old.avatarKey);}
+  else if(old&&old.avatarKey){obj.avatarKey=old.avatarKey;}
+ }
+ // pdf
+ if(cfg.hasPdf){
+  if(currentPdfFile){await savePdf('resumes_'+id,currentPdfFile);obj.hasPdf=true;obj.pdfName=currentPdfFile.name;}
+  else if(window._pdfRemoved){obj.hasPdf=false;deletePdf('resumes_'+id);}
+  else if(old&&old.hasPdf){obj.hasPdf=true;obj.pdfName=old.pdfName;}
+  else obj.hasPdf=false;
+ }
+ // работы
+ if(cfg.hasWorks){
+  const works=[];
+  for(const w of formWorks){if(!w.title.trim())continue;const keys=(w.photoKeys||[]).slice();for(let i=0;i<w.pendingPhotos.length;i++){const k='m_'+w.id+'_'+i;await saveMedia(k,w.pendingPhotos[i]);keys.push(k);}works.push({id:w.id,title:w.title.trim(),category:w.category.trim(),desc:w.desc.trim(),photoKeys:keys});}
+  obj.works=works;
+  // чистим фото удалённых работ
+  if(old&&old.works){const kept=new Set();works.forEach(w=>w.photoKeys.forEach(k=>kept.add(k)));old.works.forEach(ow=>{(ow.photoKeys||[]).forEach(k=>{if(!kept.has(k))deleteMedia(k);});});}
+ }
  if(!ok)return;
- const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');s.unshift(obj);
+ if(editId){s=s.map(x=>x.id===id?{...x,...obj}:x);}else{s.unshift(obj);}
  try{localStorage.setItem(cfg.store,JSON.stringify(s));}catch(err){toast('Мало места в тексте.');return;}
- this.reset();currentPdfFile=null;currentAvatar=null;formWorks=[];
+ this.reset();currentPdfFile=null;currentAvatar=null;formWorks=[];editId=null;window._pdfRemoved=false;
  document.getElementById('pdf-name').textContent='Нажмите, чтобы выбрать PDF';document.getElementById('pdf-size').textContent='';document.getElementById('works-list').innerHTML='';
  renderCollection();go('s-jobs');
 });
+
 function shareListing(){const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const item=s.find(x=>x.id===currentDetailId);if(!item)return;const txt=`${item.title} — ${Number(item.price).toLocaleString('ru-RU')} ₽ (Антресоль.ка)`;if(navigator.share){navigator.share({title:'Антресоль.ка',text:txt}).catch(()=>{});}else copyContact(txt);}
 
 (async function init(){await openMediaDB();await openPdfDB();await migrate();loadListings();renderCollection();})();
