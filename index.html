@@ -51,6 +51,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .card .ct{font-size:10px;letter-spacing:1px;color:var(--mu);text-transform:uppercase}
 .card .nm{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin:4px 0 6px;line-height:1.2}
 .card .pr{color:var(--ac);font-weight:700;font-size:16px}
+.card .sub{font-size:13px;color:var(--mu);margin-top:2px}
 .card .loc{font-size:11px;color:var(--mu);margin-top:4px;display:flex;align-items:center;gap:4px}
 .card .del{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:none;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
 .ad{background:var(--surf2);border:1px dashed var(--bd);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
@@ -88,7 +89,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .mi{width:200px;height:250px;border-radius:18px;margin:0 auto 20px;overflow:hidden}
 .mi img{width:100%;height:100%;object-fit:cover;display:block}
 .fab{position:fixed;right:16px;bottom:92px;width:56px;height:56px;border-radius:16px;background:var(--ac);color:#1a1512;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.4);cursor:pointer;border:none;z-index:5}
-.bot{position:fixed;right:16px;bottom:92px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#6b4fd6,#2a1a5e);display:flex;align-items:center;justify-content:center;color:#c9b8ff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);border:1px solid #7a5fe0;z-index:5}
 .nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;height:74px;background:var(--bg);border-top:1px solid var(--bd);display:flex;z-index:6}
 .nav button{flex:1;background:none;border:none;color:var(--mu);font-size:15px;cursor:pointer;position:relative;padding-top:18px;font-family:'Playfair Display',serif}
 .nav button.on{color:var(--tx);font-style:italic;font-weight:600}
@@ -109,7 +109,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .geo-btn:active{background:var(--surf2)}
 .geo-btn.loading{opacity:.6}
 .contact-row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
-.contact-row select{width:42%;background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px;color:var(--tx);font-size:14px}
+.contact-row select{width:42%;background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px;color:var(--tx);font-size:13px}
 .contact-row input{flex:1;background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:12px;color:var(--tx);font-size:14px}
 .contact-row .rm{width:42px;height:44px;border-radius:12px;border:1px solid var(--bd);background:var(--surf2);color:#e07a5f;font-size:18px;cursor:pointer;flex-shrink:0}
 .add-contact{background:var(--surf);border:1px dashed var(--bd);border-radius:12px;padding:12px;color:var(--ac);font-size:14px;font-weight:600;cursor:pointer;width:100%;text-align:center}
@@ -141,6 +141,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 .btn-imo{background:#00BFFF}
 .btn-telegram{background:#2AABEE}
 .btn-whatsapp{background:#25D366}
+.btn-viber{background:#7360F2}
 .btn-copy{background:var(--surf);color:var(--tx);border:1px solid var(--bd)}
 .contact-tip{font-size:12px;color:var(--mu);margin:-4px 0 12px;line-height:1.4}
 .detail-actions{display:flex;gap:10px;margin-top:20px}
@@ -152,39 +153,31 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 </head>
 <body>
 
+<!-- ТОВАРЫ -->
 <section class="screen on" id="s-list">
  <div class="hrow"><div><div class="ht serif">Антресоль.ка</div><div class="hs">Доска объявлений</div></div><button class="ibtn">☀</button></div>
- <div class="hero">
-  <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&q=80" alt="">
-  <div class="sh"></div>
-  <div class="tx"><h3>Вещи ищут новых хозяев</h3><p>Бесплатная доска объявлений рядом с вами</p></div>
- </div>
+ <div class="hero"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&q=80" alt=""><div class="sh"></div><div class="tx"><h3>Вещи ищут новых хозяев</h3><p>Бесплатная доска объявлений рядом с вами</p></div></div>
  <div class="jl" onclick="go('s-jobs')"><div class="ic">💼</div><div class="t"><b>Вакансии и резюме</b><span>Найти работу или специалиста</span></div><div class="ar">›</div></div>
  <div class="srch"><div class="f">🔍<input placeholder="Что ищете?"></div><button class="fl">⚙</button></div>
  <div class="chips"><div class="chip on">Все</div><div class="chip">Электроника</div><div class="chip">Мебель</div><div class="chip">Транспорт</div><div class="chip">Услуги</div></div>
  <div class="lh"><span id="count-label">Найдено: 3</span><span class="so">Сначала новые</span></div>
  <div class="grid" id="listings-grid">
-  <div class="card">
-   <div class="ph"><img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=400&q=80" alt=""></div>
-   <div class="bd"><div class="ct">Транспорт</div><div class="nm">Городской велосипед</div><div class="pr">12 000 ₽</div><div class="loc">📍 2.3 км</div></div>
-  </div>
+  <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=400&q=80" alt=""></div><div class="bd"><div class="ct">Транспорт</div><div class="nm">Городской велосипед</div><div class="pr">12 000 ₽</div><div class="loc">📍 2.3 км</div></div></div>
   <div class="ad"><span class="tg">Реклама</span><div><b>Скидка 20% на доставку</b><p>Курьер по городу за 90 минут</p></div><span class="cta">Подробнее ›</span></div>
-  <div class="card">
-   <div class="ph"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt=""></div>
-   <div class="bd"><div class="ct">Мебель</div><div class="nm">Уютный двухместный диван</div><div class="pr">8 500 ₽</div><div class="loc">📍 5.1 км</div></div>
-  </div>
+  <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt=""></div><div class="bd"><div class="ct">Мебель</div><div class="nm">Уютный двухместный диван</div><div class="pr">8 500 ₽</div><div class="loc">📍 5.1 км</div></div></div>
  </div>
  <div class="ab"><span class="tg">Реклама</span><span>Разместите объявление в топе ленты</span></div>
 </section>
 
+<!-- СООБЩЕНИЯ -->
 <section class="screen" id="s-msg">
  <div class="hrow"><div class="ht serif">Сообщения</div></div>
  <div class="tc"><span class="ic">🔔</span><div class="t"><b>Уведомления о сообщениях</b><span>Локальные оповещения, когда приходит новый ответ</span></div><div class="sw"></div></div>
  <div class="mi"><img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?w=400&q=80" alt=""></div>
  <div class="emp"><h2>Пока нет сообщений</h2><p>Напишите продавцу из объявления, и переписка появится здесь.</p><button class="btn" onclick="go('s-list')">Смотреть объявления</button></div>
- <div class="bot">🤖</div>
 </section>
 
+<!-- ПРОФИЛЬ -->
 <section class="screen" id="s-prof">
  <div class="hrow"><div class="ht serif">Профиль</div></div>
  <div class="pc"><div class="av"></div><div><div class="nm">ANV</div><div class="lc">📍 Sahkalin</div><div class="gs">Гостевой режим</div></div></div>
@@ -194,87 +187,70 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
  <div class="emp"><h2>У вас пока нет объявлений</h2><p>Разместите первую вещь, которая ищет нового хозяина.</p><button class="btn" onclick="go('s-add')">Подать объявление</button></div>
  <div class="rl">🛡 Политика конфиденциальности <span class="ar">›</span></div>
  <div class="cl">Выйти из гостевого режима</div>
- <div class="bot">🤖</div>
 </section>
 
+<!-- ВАКАНСИИ / РЕЗЮМЕ / ПОРТФОЛИО -->
 <section class="screen" id="s-jobs">
- <div class="hrow"><button class="back" onclick="go('s-list')">‹</button><div class="ht serif" style="font-size:23px">Вакансии и резюме</div><button class="back">+</button></div>
- <div class="srch" style="margin-bottom:12px"><div class="f" style="border-radius:14px">🔍<input placeholder="Должность, компания или город"></div></div>
- <div class="hint">Вакансий пока нет</div>
- <div class="ab" style="margin:0 0 18px"><span class="tg">Реклама</span><span>Ищете сотрудников? Разместите вакансию бесплатно</span></div>
- <div class="emp"><div class="bg">💼</div><h2>Пока нет вакансий</h2><p>Разместите первую вакансию. Это бесплатно и займёт пару минут.</p><button class="btn">Разместить вакансию</button></div>
- <div class="bot">🤖</div>
+ <div class="hrow"><button class="back" onclick="go('s-list')">‹</button><div class="ht serif" style="font-size:23px">Работа</div><button class="back" onclick="openAddForm(currentTab)">+</button></div>
+ <div class="chips" style="margin-bottom:16px">
+  <div class="chip on" data-col="jobs" onclick="setTab('jobs')">💼 Вакансии</div>
+  <div class="chip" data-col="resumes" onclick="setTab('resumes')">📄 Резюме</div>
+  <div class="chip" data-col="portfolio" onclick="setTab('portfolio')">🎨 Портфолио</div>
+ </div>
+ <div class="lh"><span id="col-count">0 записей</span></div>
+ <div class="grid" id="col-grid"></div>
+ <div class="emp" id="col-empty" style="display:none"><div class="bg">💼</div><h2 id="col-empty-title">Пока пусто</h2><p id="col-empty-text">Нажмите «+», чтобы создать первую запись.</p><button class="btn" onclick="openAddForm(currentTab)">Создать</button></div>
 </section>
 
+<!-- ФОРМА ТОВАРА -->
 <section class="screen" id="s-add">
  <div class="hrow"><button class="back" onclick="go('s-list')">‹</button><div class="form-title">Новое объявление</div></div>
  <form id="add-form">
-  <div class="form-group">
-   <label>Фото товара (до 5)</label>
-   <input type="file" id="f-photo" accept="image/*" multiple class="photo-input">
-   <div class="prev-grid" id="photo-prev"></div>
-  </div>
-  <div class="form-group">
-   <label>Название</label>
-   <input type="text" id="f-title" placeholder="Например: Городской велосипед" required>
-  </div>
-  <div class="form-group">
-   <label>Категория</label>
-   <select id="f-category">
-    <option>Транспорт</option><option>Электроника</option><option>Мебель</option><option>Услуги</option><option>Другое</option>
-   </select>
-  </div>
-  <div class="form-group">
-   <label>Цена (₽)</label>
-   <input type="number" id="f-price" placeholder="12000" required>
-  </div>
-  <div class="form-group">
-   <label>Описание</label>
-   <textarea id="f-desc" placeholder="Состояние, особенности, причина продажи..."></textarea>
-  </div>
-  <div class="form-group">
-   <label>Местоположение</label>
-   <input type="text" id="f-location" placeholder="Адрес появится автоматически" readonly>
-   <button type="button" class="geo-btn" id="geo-btn" onclick="detectLocation()">
-    <span id="geo-icon">📍</span><span id="geo-text">Определить моё местоположение</span>
-   </button>
-  </div>
-  <div class="form-group">
-   <label>Способы связи (можно несколько)</label>
-   <div id="contacts-list"></div>
-   <button type="button" class="add-contact" onclick="addContactRow()">+ Добавить способ связи</button>
-  </div>
-  <div class="form-actions">
-   <button type="button" class="btn btn-cancel" onclick="go('s-list')">Отмена</button>
-   <button type="submit" class="btn">Опубликовать</button>
-  </div>
+  <div class="form-group"><label>Фото товара (до 5)</label><input type="file" id="f-photo" accept="image/*" multiple class="photo-input"><div class="prev-grid" id="photo-prev"></div></div>
+  <div class="form-group"><label>Название</label><input type="text" id="f-title" placeholder="Например: Городской велосипед" required></div>
+  <div class="form-group"><label>Категория</label><select id="f-category"><option>Транспорт</option><option>Электроника</option><option>Мебель</option><option>Услуги</option><option>Другое</option></select></div>
+  <div class="form-group"><label>Цена (₽)</label><input type="number" id="f-price" placeholder="12000" required></div>
+  <div class="form-group"><label>Описание</label><textarea id="f-desc" placeholder="Состояние, особенности..."></textarea></div>
+  <div class="form-group"><label>Местоположение</label><input type="text" id="f-location" placeholder="Адрес появится автоматически" readonly><button type="button" class="geo-btn" id="geo-btn" onclick="detectLocation()"><span id="geo-icon">📍</span><span id="geo-text">Определить моё местоположение</span></button></div>
+  <div class="form-group"><label>Способы связи (можно несколько)</label><div id="contacts-list"></div><button type="button" class="add-contact" onclick="addContactRow()">+ Добавить способ связи</button></div>
+  <div class="form-actions"><button type="button" class="btn btn-cancel" onclick="go('s-list')">Отмена</button><button type="submit" class="btn">Опубликовать</button></div>
  </form>
 </section>
 
+<!-- ФОРМА ВАКАНСИИ/РЕЗЮМЕ/ПОРТФОЛИО -->
+<section class="screen" id="s-add-item">
+ <div class="hrow"><button class="back" onclick="go('s-jobs')">‹</button><div class="form-title" id="add-item-title">Новая запись</div></div>
+ <form id="add-item-form">
+  <div class="form-group" id="item-photo-group" style="display:none"><label>Фото (до 5)</label><input type="file" id="item-photo" accept="image/*" multiple class="photo-input"><div class="prev-grid" id="item-photo-prev"></div></div>
+  <div id="dyn-fields"></div>
+  <div class="form-group"><label>Способы связи (можно несколько)</label><div id="item-contacts-list"></div><button type="button" class="add-contact" onclick="addItemContactRow()">+ Добавить способ связи</button></div>
+  <div class="form-actions"><button type="button" class="btn btn-cancel" onclick="go('s-jobs')">Отмена</button><button type="submit" class="btn">Сохранить</button></div>
+ </form>
+</section>
+
+<!-- ДЕТАЛИ ТОВАРА -->
 <section class="screen" id="s-detail">
  <div class="hrow"><button class="back" onclick="go('s-list')">‹</button><div class="ht serif" style="font-size:23px">Объявление</div><button class="back" id="detail-del-btn">🗑</button></div>
- <div class="detail-gallery" id="detail-gallery">
-  <button class="gallery-arrow prev" onclick="galleryNav(-1)">‹</button>
-  <button class="gallery-arrow next" onclick="galleryNav(1)">›</button>
-  <div class="gallery-nav" id="gallery-dots"></div>
- </div>
+ <div class="detail-gallery" id="detail-gallery"><button class="gallery-arrow prev" onclick="galleryNav(-1)">‹</button><button class="gallery-arrow next" onclick="galleryNav(1)">›</button><div class="gallery-nav" id="gallery-dots"></div></div>
  <div class="detail-info">
   <div class="detail-cat" id="detail-cat"></div>
   <div class="detail-title" id="detail-title"></div>
   <div class="detail-price" id="detail-price"></div>
-  <div class="detail-location" id="detail-location" style="display:none">
-   <div class="addr">📍 <span id="detail-addr"></span></div>
-   <iframe class="map" id="detail-map" frameborder="0"></iframe>
-  </div>
+  <div class="detail-location" id="detail-location" style="display:none"><div class="addr">📍 <span id="detail-addr"></span></div><iframe class="map" id="detail-map" frameborder="0"></iframe></div>
   <div class="detail-desc" id="detail-desc"></div>
-  <div class="contact-block" id="contact-block" style="display:none">
-   <div class="ttl">Связаться с продавцом — выберите удобный способ</div>
-   <div id="contact-buttons"></div>
-  </div>
-  <div class="detail-actions">
-   <button class="btn btn-secondary">❤️ В избранное</button>
-   <button class="btn btn-secondary" onclick="shareListing()">📤 Поделиться</button>
-  </div>
+  <div class="contact-block" id="contact-block" style="display:none"><div class="ttl">Связаться с продавцом — выберите способ</div><div id="contact-buttons"></div></div>
+ </div>
+</section>
+
+<!-- ДЕТАЛИ ВАКАНСИИ/РЕЗЮМЕ/ПОРТФОЛИО -->
+<section class="screen" id="s-detail-item">
+ <div class="hrow"><button class="back" onclick="go('s-jobs')">‹</button><div class="ht serif" style="font-size:23px" id="di-cat">Запись</div><button class="back" id="di-del-btn">🗑</button></div>
+ <div class="detail-gallery" id="di-gallery" style="display:none"><button class="gallery-arrow prev" onclick="galleryNav(-1)">‹</button><button class="gallery-arrow next" onclick="galleryNav(1)">›</button><div class="gallery-nav" id="di-dots"></div></div>
+ <div class="detail-info">
+  <div class="detail-title" id="di-title"></div>
+  <div class="detail-price" id="di-price"></div>
+  <div class="detail-desc" id="di-desc"></div>
+  <div class="contact-block" id="di-contact-block" style="display:none"><div class="ttl">Связаться — выберите способ</div><div id="di-contact-buttons"></div></div>
  </div>
 </section>
 
@@ -288,165 +264,64 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);max-wid
 
 <script>
 const nav=document.getElementById('nav'),fab=document.getElementById('fab');
-const scr=['s-list','s-msg','s-prof','s-jobs','s-add','s-detail'];
-let currentGallery=[],currentGalleryIdx=0,userLat=null,userLon=null,currentDetailId=null;
+const scr=['s-list','s-msg','s-prof','s-jobs','s-add','s-add-item','s-detail','s-detail-item'];
+let currentGallery=[],currentGalleryIdx=0,userLat=null,userLon=null,currentDetailId=null,currentTab='jobs',currentFormType='jobs';
 
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
-
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 function go(id){scr.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));fab.style.display=(id==='s-list')?'flex':'none';window.scrollTo(0,0);}
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.s));
-
 function galleryNav(dir){if(!currentGallery.length)return;currentGalleryIdx=(currentGalleryIdx+dir+currentGallery.length)%currentGallery.length;currentGallery.forEach((img,i)=>img.classList.toggle('active',i===currentGalleryIdx));document.querySelectorAll('.gallery-dot').forEach((d,i)=>d.classList.toggle('active',i===currentGalleryIdx));}
-
 function haversine(a,b,c,d){const R=6371e3,f1=a*Math.PI/180,f2=c*Math.PI/180,df=(c-a)*Math.PI/180,dl=(d-b)*Math.PI/180,x=Math.sin(df/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function fmtDist(m){return m<1000?Math.round(m)+' м':(m/1000).toFixed(1)+' км';}
+async function detectLocation(){const btn=document.getElementById('geo-btn'),ic=document.getElementById('geo-icon'),tx=document.getElementById('geo-text'),inp=document.getElementById('f-location');btn.classList.add('loading');ic.textContent='⏳';tx.textContent='Определяю...';try{const pos=await new Promise((res,rej)=>{if(!navigator.geolocation){rej(new Error());return;}navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:10000});});userLat=pos.coords.latitude;userLon=pos.coords.longitude;const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLat}&lon=${userLon}&zoom=18&addressdetails=1`);const d=await r.json();inp.value=d.display_name||`${userLat.toFixed(5)}, ${userLon.toFixed(5)}`;ic.textContent='✅';tx.textContent='Местоположение определено';setTimeout(()=>{ic.textContent='📍';tx.textContent='Определить моё местоположение';},3000);}catch(e){ic.textContent='❌';tx.textContent='Не удалось. Разрешите геолокацию.';btn.classList.remove('loading');}}
 
-async function detectLocation(){
- const btn=document.getElementById('geo-btn'),ic=document.getElementById('geo-icon'),tx=document.getElementById('geo-text'),inp=document.getElementById('f-location');
- btn.classList.add('loading');ic.textContent='⏳';tx.textContent='Определяю...';
- try{
-  const pos=await new Promise((res,rej)=>{if(!navigator.geolocation){rej(new Error());return;}navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:10000});});
-  userLat=pos.coords.latitude;userLon=pos.coords.longitude;
-  const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLat}&lon=${userLon}&zoom=18&addressdetails=1`);
-  const d=await r.json();inp.value=d.display_name||`${userLat.toFixed(5)}, ${userLon.toFixed(5)}`;
-  ic.textContent='✅';tx.textContent='Местоположение определено';
-  setTimeout(()=>{ic.textContent='📍';tx.textContent='Определить моё местоположение';},3000);
- }catch(e){ic.textContent='❌';tx.textContent='Не удалось. Разрешите геолокацию в настройках.';btn.classList.remove('loading');}
-}
-
-/* ---- КОНФИГ СПОСОБОВ СВЯЗИ ---- */
+/* ===== КОНТАКТЫ ===== */
 const CCFG={
  phone:{name:'📞 Телефон',ph:'+7 (999) 123-45-67',btn:'Позвонить',cls:'btn-phone',icon:'📞',direct:true},
  whatsapp:{name:'💚 WhatsApp',ph:'+7 (999) 123-45-67',btn:'Написать в WhatsApp',cls:'btn-whatsapp',icon:'💚',direct:true},
  telegram:{name:'✈️ Telegram',ph:'@username',btn:'Написать в Telegram',cls:'btn-telegram',icon:'✈️',direct:true},
  vk:{name:'💬 ВКонтакте',ph:'username или id123456',btn:'Написать во VK',cls:'btn-vk',icon:'💬',direct:true},
- imo:{name:'🔵 IMO',ph:'+7 (999) 123-45-67',btn:'Скопировать номер',cls:'btn-imo',icon:'🔵',direct:false,tip:'IMO не открывает чат по номеру. Номер скопирован — откройте IMO и найдите контакт по нему.'},
- max:{name:'🔶 MAX',ph:'+7 (999) 123-45-67',btn:'Скопировать номер',cls:'btn-max',icon:'🔶',direct:false,tip:'MAX не открывает чат по номеру. Номер скопирован — откройте MAX и найдите контакт по нему.'}
+ viber:{name:'🟣 Viber',ph:'+7 (999) 123-45-67',btn:'Скопировать номер',cls:'btn-viber',icon:'🟣',direct:false,tip:'Viber не открывает чат по номеру. Номер скопирован — откройте Viber и найдите контакт.'},
+ max:{name:'🔶 MAX',ph:'+7 (999) 123-45-67',btn:'Скопировать номер',cls:'btn-max',icon:'🔶',direct:false,tip:'MAX не открывает чат по номеру. Номер скопирован — откройте MAX и найдите контакт.'},
+ imo:{name:'🔵 IMO',ph:'+7 (999) 123-45-67',btn:'Скопировать номер',cls:'btn-imo',icon:'🔵',direct:false,tip:'IMO не открывает чат по номеру. Номер скопирован — откройте IMO и найдите контакт.'}
 };
-
-function buildLink(type,contact){
- const c=contact.trim();
- if(type==='phone')return `tel:${c.replace(/[^0-9+]/g,'')}`;
- if(type==='whatsapp')return `https://wa.me/${c.replace(/[^0-9]/g,'')}`;
- if(type==='telegram')return `https://t.me/${c.replace(/^@/,'')}`;
- if(type==='vk'){const u=c.replace(/^@/,'');return /^id\d+$/i.test(u)?`https://vk.com/${u}`:`https://vk.me/${u}`;}
- return '#';
-}
-
-function copyContact(text){
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('✅ Скопировано: '+text)).catch(()=>fallbackCopy(text));}
- else fallbackCopy(text);
-}
+function buildLink(type,contact){const c=contact.trim();if(type==='phone')return `tel:${c.replace(/[^0-9+]/g,'')}`;if(type==='whatsapp')return `https://wa.me/${c.replace(/[^0-9]/g,'')}`;if(type==='telegram')return `https://t.me/${c.replace(/^@/,'')}`;if(type==='vk'){const u=c.replace(/^@/,'');return /^id\d+$/i.test(u)?`https://vk.com/${u}`:`https://vk.me/${u}`;}return '#';}
+function copyContact(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('✅ Скопировано: '+text)).catch(()=>fallbackCopy(text));}else fallbackCopy(text);}
 function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('✅ Скопировано: '+text);}catch(e){toast('Скопируйте вручную: '+text);}document.body.removeChild(ta);}
-
-/* ---- ФОРМА: СПИСОК КОНТАКТОВ ---- */
-function contactRowHTML(){
- let opts='';for(const k in CCFG){opts+=`<option value="${k}">${CCFG[k].name}</option>`;}
- return `<div class="contact-row"><select onchange="onContactType(this)">${opts}</select><input type="text" class="c-val" placeholder="${CCFG.phone.ph}"><button type="button" class="rm" onclick="this.parentNode.remove()">✕</button></div>`;
-}
-function onContactType(sel){const row=sel.parentNode;row.querySelector('.c-val').placeholder=CCFG[sel.value].ph;}
+function renderContactButtons(contacts,boxId){const box=document.getElementById(boxId);box.innerHTML='';if(!contacts||!contacts.length)return;const phone=contacts.find(c=>c.type==='phone');if(phone){const a=document.createElement('a');a.className='contact-btn btn-phone';a.href=buildLink('phone',phone.value);a.innerHTML=`<span class="ic">📞</span>Позвонить<span class="val">${phone.value}</span>`;box.appendChild(a);const cp=document.createElement('button');cp.type='button';cp.className='contact-btn btn-copy';cp.innerHTML=`<span class="ic">📋</span>Скопировать номер<span class="val">${phone.value}</span>`;cp.onclick=()=>copyContact(phone.value);box.appendChild(cp);}
+ contacts.forEach(c=>{if(c.type==='phone')return;const cfg=CCFG[c.type]||CCFG.phone;if(cfg.direct){const a=document.createElement('a');a.className='contact-btn '+cfg.cls;a.href=buildLink(c.type,c.value);a.innerHTML=`<span class="ic">${cfg.icon}</span>${cfg.btn}<span class="val">${c.value}</span>`;box.appendChild(a);}else{const b=document.createElement('button');b.type='button';b.className='contact-btn '+cfg.cls;b.innerHTML=`<span class="ic">${cfg.icon}</span>${cfg.btn}<span class="val">${c.value}</span>`;b.onclick=()=>copyContact(c.value);box.appendChild(b);const tip=document.createElement('div');tip.className='contact-tip';tip.textContent=cfg.tip;box.appendChild(tip);}});}
+function contactRowHTML(){let o='';for(const k in CCFG)o+=`<option value="${k}">${CCFG[k].name}</option>`;return `<div class="contact-row"><select onchange="onContactType(this)">${o}</select><input type="text" class="c-val" placeholder="${CCFG.phone.ph}"><button type="button" class="rm" onclick="this.parentNode.remove()">✕</button></div>`;}
+function onContactType(sel){sel.parentNode.querySelector('.c-val').placeholder=CCFG[sel.value].ph;}
 function addContactRow(){document.getElementById('contacts-list').insertAdjacentHTML('beforeend',contactRowHTML());}
-function collectContacts(){
- const rows=[...document.querySelectorAll('#contacts-list .contact-row')];
- const out=[];
- rows.forEach(r=>{const t=r.querySelector('select').value;const v=r.querySelector('.c-val').value.trim();if(v)out.push({type:t,value:v});});
- return out;
-}
-// стартовая строка
-addContactRow();
+function addItemContactRow(){document.getElementById('item-contacts-list').insertAdjacentHTML('beforeend',contactRowHTML());}
+function collectContacts(listId){const rows=[...document.querySelectorAll('#'+listId+' .contact-row')];const out=[];rows.forEach(r=>{const t=r.querySelector('select').value;const v=r.querySelector('.c-val').value.trim();if(v)out.push({type:t,value:v});});return out;}
+addContactRow();addItemContactRow();
 
+/* ===== ТОВАРЫ ===== */
 let pendingPhotos=[];
-document.getElementById('f-photo').addEventListener('change',function(e){
- const files=[...e.target.files];if(!files.length)return;
- const box=document.getElementById('photo-prev');
- files.forEach(file=>{
-  if(pendingPhotos.length>=5)return;
-  const reader=new FileReader();
-  reader.onload=ev=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const max=800;let w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max}}else{if(h>max){w=w*max/h;h=max}}cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);const data=cv.toDataURL('image/jpeg',0.85);pendingPhotos.push(data);const im=document.createElement('img');im.src=data;box.appendChild(im);};img.src=ev.target.result;};
-  reader.readAsDataURL(file);
- });
-});
-
-document.getElementById('add-form').addEventListener('submit',function(e){
- e.preventDefault();
- const title=document.getElementById('f-title').value.trim();
- const category=document.getElementById('f-category').value;
- const price=document.getElementById('f-price').value;
- const desc=document.getElementById('f-desc').value.trim();
- const location=document.getElementById('f-location').value.trim();
- const contacts=collectContacts();
- if(!title||!price){toast('Заполните название и цену');return;}
- if(contacts.length===0){toast('Добавьте хотя бы один способ связи');return;}
- const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');
- saved.unshift({id:Date.now(),title,category,price,desc,photos:pendingPhotos,location,lat:userLat,lon:userLon,contacts,date:Date.now()});
- try{localStorage.setItem('antresol_listings',JSON.stringify(saved));}catch(err){toast('Мало места. Удалите старые объявления.');return;}
- pendingPhotos=[];document.getElementById('photo-prev').innerHTML='';document.getElementById('f-photo').value='';document.getElementById('f-location').value='';
- document.getElementById('contacts-list').innerHTML='';addContactRow();
- userLat=null;userLon=null;this.reset();loadListings();go('s-list');
-});
-
+document.getElementById('f-photo').addEventListener('change',function(e){const files=[...e.target.files];if(!files.length)return;const box=document.getElementById('photo-prev');files.forEach(file=>{if(pendingPhotos.length>=5)return;const reader=new FileReader();reader.onload=ev=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const max=1280;let w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max}}else{if(h>max){w=w*max/h;h=max}}cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);const data=cv.toDataURL('image/jpeg',0.92);pendingPhotos.push(data);const im=document.createElement('img');im.src=data;box.appendChild(im);};img.src=ev.target.result;};reader.readAsDataURL(file);});});
+document.getElementById('add-form').addEventListener('submit',function(e){e.preventDefault();const title=document.getElementById('f-title').value.trim();const category=document.getElementById('f-category').value;const price=document.getElementById('f-price').value;const desc=document.getElementById('f-desc').value.trim();const location=document.getElementById('f-location').value.trim();const contacts=collectContacts('contacts-list');if(!title||!price){toast('Заполните название и цену');return;}if(contacts.length===0){toast('Добавьте способ связи');return;}const saved=JSON.parse(localStorage.getItem('antresol_listings')||'[]');saved.unshift({id:Date.now(),title,category,price,desc,photos:pendingPhotos,location,lat:userLat,lon:userLon,contacts,date:Date.now()});try{localStorage.setItem('antresol_listings',JSON.stringify(saved));}catch(err){toast('Мало места. Удалите старые объявления.');return;}pendingPhotos=[];document.getElementById('photo-prev').innerHTML='';document.getElementById('f-photo').value='';document.getElementById('f-location').value='';document.getElementById('contacts-list').innerHTML='';addContactRow();userLat=null;userLon=null;this.reset();loadListings();go('s-list');});
 function deleteListing(id){if(!confirm('Удалить объявление?'))return;let s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');s=s.filter(x=>x.id!==id);localStorage.setItem('antresol_listings',JSON.stringify(s));loadListings();}
+function openListing(id){const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const item=s.find(x=>x.id===id);if(!item)return;currentDetailId=id;document.getElementById('detail-title').textContent=item.title;document.getElementById('detail-price').textContent=Number(item.price).toLocaleString('ru-RU')+' ₽';document.getElementById('detail-cat').textContent=item.category;document.getElementById('detail-desc').textContent=item.desc||'Описание не указано';const loc=document.getElementById('detail-location');if(item.location&&item.lat&&item.lon){document.getElementById('detail-addr').textContent=item.location;document.getElementById('detail-map').src=`https://www.openstreetmap.org/export/embed.html?bbox=${item.lon-0.005},${item.lat-0.003},${item.lon+0.005},${item.lat+0.003}&layer=mapnik&marker=${item.lat},${item.lon}`;loc.style.display='block';}else loc.style.display='none';const cb=document.getElementById('contact-block');if(item.contacts&&item.contacts.length){renderContactButtons(item.contacts,'contact-buttons');cb.style.display='block';}else cb.style.display='none';buildGallery(item.photos||[],'detail-gallery','gallery-dots');document.getElementById('detail-del-btn').onclick=()=>deleteListing(id);go('s-detail');}
+function buildGallery(photos,galleryId,dotsId){const g=document.getElementById(galleryId);g.querySelectorAll('img').forEach(i=>i.remove());const dots=document.getElementById(dotsId);dots.innerHTML='';currentGallery=[];photos.forEach((p,i)=>{const img=document.createElement('img');img.src=p;if(i===0)img.classList.add('active');g.insertBefore(img,dots);currentGallery.push(img);const d=document.createElement('div');d.className='gallery-dot'+(i===0?' active':'');d.onclick=()=>{currentGalleryIdx=i;galleryNav(0);};dots.appendChild(d);});currentGalleryIdx=0;}
+async function loadListings(){const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const grid=document.getElementById('listings-grid');const cl=document.getElementById('count-label');grid.querySelectorAll('.card.user-card').forEach(c=>c.remove());if(!userLat&&!userLon){try{const p=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:5000}));userLat=p.coords.latitude;userLon=p.coords.longitude;}catch(e){}}s.forEach(item=>{const card=document.createElement('div');card.className='card user-card';card.onclick=()=>openListing(item.id);const photos=item.photos||[];const first=photos[0];let media,badge='',loc='';if(first){media=`<img src="${first}" alt="">`;badge=photos.length>1?`<span class="badge">📷 ${photos.length}</span>`:'';}else media=`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">📦</div>`;if(item.lat&&item.lon&&userLat&&userLon)loc=`<div class="loc">📍 ${fmtDist(haversine(userLat,userLon,item.lat,item.lon))}</div>`;else if(item.location)loc=`<div class="loc">📍 ${item.location.split(',')[0]}</div>`;card.innerHTML=`<button class="del" onclick="event.stopPropagation();deleteListing(${item.id})">✕</button><div class="ph">${media}${badge}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div>${loc}</div>`;grid.insertBefore(card,grid.children[1]);});cl.textContent=`Найдено: ${3+s.length}`;}
 
-function renderContactButtons(contacts){
- const box=document.getElementById('contact-buttons');box.innerHTML='';
- contacts.forEach(c=>{
-  const cfg=CCFG[c.type]||CCFG.phone;
-  if(cfg.direct){
-   const a=document.createElement('a');a.className='contact-btn '+cfg.cls;a.href=buildLink(c.type,c.value);
-   a.innerHTML=`<span class="ic">${cfg.icon}</span>${cfg.btn}<span class="val">${c.value}</span>`;
-   box.appendChild(a);
-  }else{
-   const b=document.createElement('button');b.type='button';b.className='contact-btn '+cfg.cls;
-   b.innerHTML=`<span class="ic">${cfg.icon}</span>${cfg.btn}<span class="val">${c.value}</span>`;
-   b.onclick=()=>copyContact(c.value);
-   box.appendChild(b);
-   const tip=document.createElement('div');tip.className='contact-tip';tip.textContent=cfg.tip;box.appendChild(tip);
-  }
- });
-}
+/* ===== КОЛЛЕКЦИИ (вакансии/резюме/портфолио) ===== */
+const COLLS={
+ jobs:{store:'antresol_jobs',label:'Вакансия',emptyTitle:'Пока нет вакансий',emptyText:'Нажмите «+», чтобы разместить первую вакансию.',fields:[{k:'title',l:'Название вакансии',ph:'Например: Дизайнер',req:true},{k:'company',l:'Компания',ph:'Название компании',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Зарплата (₽)',ph:'60000',type:'number',req:true},{k:'desc',l:'Описание',ph:'Обязанности, условия...',ta:true}],card:(i)=>`<div class="bd"><div class="ct">${i.company}</div><div class="nm">${i.title}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div></div>`,title:(i)=>i.title,sub:(i)=>i.company,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽'},
+ resumes:{store:'antresol_resumes',label:'Резюме',emptyTitle:'Пока нет резюме',emptyText:'Нажмите «+», чтобы разместить резюме.',fields:[{k:'name',l:'Имя',ph:'Иван',req:true},{k:'role',l:'Специальность',ph:'Например: Электрик',req:true},{k:'city',l:'Город',ph:'Южно-Сахалинск',req:true},{k:'salary',l:'Ожидаемая зарплата (₽)',ph:'50000',type:'number',req:true},{k:'about',l:'О себе',ph:'Опыт, навыки...',ta:true}],card:(i)=>`<div class="bd"><div class="ct">${i.role}</div><div class="nm">${i.name}</div><div class="pr">${Number(i.salary).toLocaleString('ru-RU')} ₽</div><div class="sub">📍 ${i.city}</div></div>`,title:(i)=>i.name,sub:(i)=>i.role,price:(i)=>Number(i.salary).toLocaleString('ru-RU')+' ₽'},
+ portfolio:{store:'antresol_portfolio',label:'Работа',emptyTitle:'Пока нет работ',emptyText:'Нажмите «+», чтобы добавить работу в портфолио.',photos:true,fields:[{k:'title',l:'Название работы',ph:'Например: Ремонт кухни',req:true},{k:'category',l:'Категория',ph:'Например: Отделка',req:true},{k:'desc',l:'Описание',ph:'Что сделано, материалы...',ta:true}],card:(i)=>{const f=(i.photos||[])[0];const ph=f?`<img src="${f}" alt="">`:`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">🎨</div>`;const b=(i.photos||[]).length>1?`<span class="badge">📷 ${i.photos.length}</span>`:'';return `<div class="ph">${ph}${b}</div><div class="bd"><div class="ct">${i.category}</div><div class="nm">${i.title}</div></div>`;},title:(i)=>i.title,sub:(i)=>i.category,price:(i)=>''}
+};
+function setTab(t){currentTab=t;document.querySelectorAll('#s-jobs .chip').forEach(c=>c.classList.toggle('on',c.dataset.col===t));renderCollection();}
+function renderCollection(){const cfg=COLLS[currentTab];const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const grid=document.getElementById('col-grid');const empty=document.getElementById('col-empty');grid.innerHTML='';document.getElementById('col-count').textContent=s.length+' записей';document.getElementById('col-empty-title').textContent=cfg.emptyTitle;document.getElementById('col-empty-text').textContent=cfg.emptyText;if(!s.length){empty.style.display='block';return;}empty.style.display='none';s.forEach(item=>{const card=document.createElement('div');card.className='card';card.onclick=()=>openItemDetail(currentTab,item.id);const del=item.photos!==undefined?`<button class="del" onclick="event.stopPropagation();deleteItem('${currentTab}',${item.id})">✕</button>`:'';card.innerHTML=del+cfg.card(item);grid.appendChild(card);});}
+function deleteItem(type,id){if(!confirm('Удалить запись?'))return;const cfg=COLLS[type];let s=JSON.parse(localStorage.getItem(cfg.store)||'[]');s=s.filter(x=>x.id!==id);localStorage.setItem(cfg.store,JSON.stringify(s));renderCollection();}
+function openItemDetail(type,id){const cfg=COLLS[type];const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');const item=s.find(x=>x.id===id);if(!item)return;currentDetailId=id;document.getElementById('di-cat').textContent=cfg.label;document.getElementById('di-title').textContent=cfg.title(item);const pr=document.getElementById('di-price');if(cfg.price(item)){pr.textContent=cfg.price(item);pr.style.display='block';}else pr.style.display='none';const desc=item.desc||item.about||'';document.getElementById('di-desc').textContent=desc||'Описание не указано';const g=document.getElementById('di-gallery');if(item.photos&&item.photos.length){g.style.display='block';buildGallery(item.photos,'di-gallery','di-dots');}else g.style.display='none';const cb=document.getElementById('di-contact-block');if(item.contacts&&item.contacts.length){renderContactButtons(item.contacts,'di-contact-buttons');cb.style.display='block';}else cb.style.display='none';document.getElementById('di-del-btn').onclick=()=>deleteItem(type,id);go('s-detail-item');}
+let itemPendingPhotos=[];
+document.getElementById('item-photo').addEventListener('change',function(e){const files=[...e.target.files];if(!files.length)return;const box=document.getElementById('item-photo-prev');files.forEach(file=>{if(itemPendingPhotos.length>=5)return;const reader=new FileReader();reader.onload=ev=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const max=1280;let w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max}}else{if(h>max){w=w*max/h;h=max}}cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);const data=cv.toDataURL('image/jpeg',0.92);itemPendingPhotos.push(data);const im=document.createElement('img');im.src=data;box.appendChild(im);};img.src=ev.target.result;};reader.readAsDataURL(file);});});
+function openAddForm(type){currentFormType=type;const cfg=COLLS[type];document.getElementById('add-item-title').textContent='Новая '+cfg.label.toLowerCase();const wrap=document.getElementById('dyn-fields');wrap.innerHTML='';cfg.fields.forEach(f=>{const req=f.req?'required':'';const id='dyn_'+f.k;if(f.ta){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><textarea id="${id}" placeholder="${f.ph}" ${req}></textarea></div>`);}else if(f.type==='number'){wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="number" id="${id}" placeholder="${f.ph}" ${req}></div>`);}else{wrap.insertAdjacentHTML('beforeend',`<div class="form-group"><label>${f.l}</label><input type="text" id="${id}" placeholder="${f.ph}" ${req}></div>`);}});document.getElementById('item-photo-group').style.display=cfg.photos?'block':'none';itemPendingPhotos=[];document.getElementById('item-photo-prev').innerHTML='';document.getElementById('item-photo').value='';document.getElementById('item-contacts-list').innerHTML='';addItemContactRow();go('s-add-item');}
+document.getElementById('add-item-form').addEventListener('submit',function(e){e.preventDefault();const cfg=COLLS[currentFormType];const obj={id:Date.now(),date:Date.now()};let ok=true;cfg.fields.forEach(f=>{const v=document.getElementById('dyn_'+f.k).value.trim();if(f.req&&!v){ok=false;toast('Заполните: '+f.l);}obj[f.k]=v;});const contacts=collectContacts('item-contacts-list');if(contacts.length===0){ok=false;toast('Добавьте способ связи');}if(cfg.photos)obj.photos=itemPendingPhotos;if(!ok)return;const s=JSON.parse(localStorage.getItem(cfg.store)||'[]');s.unshift(obj);try{localStorage.setItem(cfg.store,JSON.stringify(s));}catch(err){toast('Мало места.');return;}this.reset();renderCollection();go('s-jobs');});
 
-function openListing(id){
- const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const item=s.find(x=>x.id===id);if(!item)return;
- currentDetailId=id;
- document.getElementById('detail-title').textContent=item.title;
- document.getElementById('detail-price').textContent=Number(item.price).toLocaleString('ru-RU')+' ₽';
- document.getElementById('detail-cat').textContent=item.category;
- document.getElementById('detail-desc').textContent=item.desc||'Описание не указано';
- const loc=document.getElementById('detail-location');
- if(item.location&&item.lat&&item.lon){document.getElementById('detail-addr').textContent=item.location;document.getElementById('detail-map').src=`https://www.openstreetmap.org/export/embed.html?bbox=${item.lon-0.005},${item.lat-0.003},${item.lon+0.005},${item.lat+0.003}&layer=mapnik&marker=${item.lat},${item.lon}`;loc.style.display='block';}else loc.style.display='none';
- const cb=document.getElementById('contact-block');
- if(item.contacts&&item.contacts.length){renderContactButtons(item.contacts);cb.style.display='block';}else cb.style.display='none';
- const g=document.getElementById('detail-gallery');g.querySelectorAll('img').forEach(i=>i.remove());const dots=document.getElementById('gallery-dots');dots.innerHTML='';currentGallery=[];
- (item.photos||[]).forEach((p,i)=>{const img=document.createElement('img');img.src=p;if(i===0)img.classList.add('active');g.insertBefore(img,dots);currentGallery.push(img);const d=document.createElement('div');d.className='gallery-dot'+(i===0?' active':'');d.onclick=()=>{currentGalleryIdx=i;galleryNav(0);};dots.appendChild(d);});
- currentGalleryIdx=0;
- document.getElementById('detail-del-btn').onclick=()=>deleteListing(id);
- go('s-detail');
-}
-
-function shareListing(){
- const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const item=s.find(x=>x.id===currentDetailId);if(!item)return;
- const txt=`${item.title} — ${Number(item.price).toLocaleString('ru-RU')} ₽ (Антресоль.ка)`;
- if(navigator.share){navigator.share({title:'Антресоль.ка',text:txt}).catch(()=>{});}
- else copyContact(txt);
-}
-
-async function loadListings(){
- const s=JSON.parse(localStorage.getItem('antresol_listings')||'[]');const grid=document.getElementById('listings-grid');const cl=document.getElementById('count-label');
- grid.querySelectorAll('.card.user-card').forEach(c=>c.remove());
- if(!userLat&&!userLon){try{const p=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:5000}));userLat=p.coords.latitude;userLon=p.coords.longitude;}catch(e){}}
- s.forEach(item=>{
-  const card=document.createElement('div');card.className='card user-card';card.onclick=()=>openListing(item.id);
-  const photos=item.photos||[];const first=photos[0];let media,badge='',loc='';
-  if(first){media=`<img src="${first}" alt="">`;badge=photos.length>1?`<span class="badge">📷 ${photos.length}</span>`:'';}
-  else media=`<div style="background:linear-gradient(135deg,#3a5a40,#243a28);height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">📦</div>`;
-  if(item.lat&&item.lon&&userLat&&userLon){loc=`<div class="loc">📍 ${fmtDist(haversine(userLat,userLon,item.lat,item.lon))}</div>`;}
-  else if(item.location)loc=`<div class="loc">📍 ${item.location.split(',')[0]}</div>`;
-  card.innerHTML=`<button class="del" onclick="event.stopPropagation();deleteListing(${item.id})">✕</button><div class="ph">${media}${badge}</div><div class="bd"><div class="ct">${item.category}</div><div class="nm">${item.title}</div><div class="pr">${Number(item.price).toLocaleString('ru-RU')} ₽</div>${loc}</div>`;
-  grid.insertBefore(card,grid.children[1]);
- });
- cl.textContent=`Найдено: ${3+s.length}`;
-}
-loadListings();
+loadListings();renderCollection();
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
