@@ -227,11 +227,13 @@ img{display:block}
 .contacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .contact-btn{
   display:flex;flex-direction:column;gap:2px;background:var(--surf2);border:1px solid var(--bd);
+  border-left:3px solid var(--cb,var(--ac));
   border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--tx);text-align:left;transition:transform .15s;min-width:0;
 }
 .contact-btn:active{transform:scale(.97)}
 .contact-btn b{font-size:13px}
 .contact-btn span{font-size:11px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contacts-hint{font-size:11px;color:var(--mut);margin-top:8px;line-height:1.4}
 .d-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
 .linkbtn{font-size:12.5px;color:var(--mut);text-decoration:underline;padding:8px 4px}
 .linkbtn.red{color:var(--red)}
@@ -530,6 +532,7 @@ img{display:block}
       <button id="f-cadd" aria-label="Добавить контакт">＋</button>
     </div>
     <div class="contact-list" id="f-contacts"></div>
+    <div class="hintline">Совет: добавьте 2–3 способа — так с вами свяжутся быстрее.</div>
   </div>
   <button class="btn wide" id="f-save">Опубликовать</button>
   <div style="height:10px"></div>
@@ -601,6 +604,7 @@ img{display:block}
       <button id="i-cadd" aria-label="Добавить контакт">＋</button>
     </div>
     <div class="contact-list" id="i-contacts"></div>
+    <div class="hintline">Совет: добавьте 2–3 способа — так с вами свяжутся быстрее.</div>
   </div>
   <button class="btn wide" id="i-save">Опубликовать</button>
   <div style="height:10px"></div>
@@ -702,17 +706,20 @@ const CATS=[
 ];
 const catOf=n=>CATS.find(c=>c.n===n)||CATS[CATS.length-1];
 const CCFG={
-  phone:{name:'📞 Телефон',direct:true,ph:'+7 900 123-45-67'},
-  whatsapp:{name:'💚 WhatsApp',direct:true,ph:'+7 900 123-45-67'},
-  telegram:{name:'✈️ Telegram',direct:true,ph:'@username или телефон'},
-  vk:{name:'💬 ВКонтакте',direct:true,ph:'id123456 или ссылка'},
-  viber:{name:'🟣 Viber',direct:false,ph:'+7 900 123-45-67',tip:'Viber не открывает чат по номеру — контакт скопирован, вставьте его в Viber'},
-  max:{name:'🔶 MAX',direct:false,ph:'Имя или телефон',tip:'Контакт скопирован — найдите пользователя в приложении MAX'},
-  imo:{name:'🔵 IMO',direct:false,ph:'+7 900 123-45-67',tip:'Контакт скопирован — найдите пользователя в IMO'}
+  phone:{name:'📞 Телефон',direct:true,color:'#e2915f',ph:'+7 900 123-45-67'},
+  telegram:{name:'✈️ Telegram',direct:true,color:'#2AABEE',ph:'@username или телефон'},
+  whatsapp:{name:'💚 WhatsApp',direct:true,color:'#25D366',ph:'+7 900 123-45-67'},
+  vk:{name:'💬 ВКонтакте',direct:true,color:'#0077FF',ph:'id123456, имя или ссылка'},
+  max:{name:'🔶 MAX',direct:false,color:'#f0b45c',ph:'Телефон или @ник',tip:'Контакт скопирован — найдите человека в MAX по номеру или нику'},
+  ok:{name:'🟠 Одноклассники',direct:true,color:'#EE8208',ph:'id123456, имя или ссылка'},
+  viber:{name:'🟣 Viber',deep:true,color:'#7360F2',ph:'+7 900 123-45-67'},
+  sms:{name:'✉️ SMS',direct:true,color:'#7fae74',ph:'+7 900 123-45-67'},
+  imo:{name:'🔵 IMO',direct:false,color:'#1E90FF',ph:'+7 900 123-45-67',tip:'Контакт скопирован — найдите человека в IMO по номеру'}
 };
 function buildLink(type,val){
   const v=String(val||'').trim();
   if(type==='phone')return'tel:+'+digits(v);
+  if(type==='sms')return'sms:+'+digits(v);
   if(type==='whatsapp')return'https://wa.me/'+digits(v);
   if(type==='telegram'){
     if(v.includes('t.me/'))return'https://t.me/'+v.split('t.me/')[1].replace(/^\/+/,'');
@@ -720,8 +727,19 @@ function buildLink(type,val){
     return'https://t.me/'+v.replace(/^@/,'');
   }
   if(type==='vk'){
-    if(v.includes('vk.com'))return v.startsWith('http')?v:'https://'+v;
-    return'https://vk.com/'+v.replace(/^@/,'');
+    let s=v;
+    if(s.includes('vk.me/'))return s.startsWith('http')?s:'https://'+s;
+    if(s.includes('vk.com/'))s=s.split('vk.com/')[1];
+    s=s.replace(/^\/+/,'').replace(/^@/,'').split('?')[0];
+    if(/^\d+$/.test(s))s='id'+s;
+    return'https://vk.me/'+s;
+  }
+  if(type==='ok'){
+    let s=v;
+    if(s.includes('ok.ru'))return s.startsWith('http')?s:'https://'+s;
+    s=s.replace(/^@/,'').replace(/^\/+/,'').split('?')[0];
+    if(/^\d+$/.test(s))return'https://ok.ru/profile/'+s;
+    return'https://ok.ru/'+s;
   }
   return null;
 }
@@ -800,7 +818,7 @@ const saveProfile=()=>lsSet(LS.prof,profile);
 function seed(){
   if(lsGet(LS.seed,false))return;
   const now=Date.now(),D=864e5;
-  const demoContacts=[{type:'phone',value:'+7 900 000-00-00'},{type:'telegram',value:'@antresol_demo'}];
+  const demoContacts=[{type:'telegram',value:'@antresol_demo'},{type:'whatsapp',value:'+7 900 000-00-00'},{type:'phone',value:'+7 900 000-00-00'}];
   const mk=(o,i)=>Object.assign({id:'demo-'+i,demo:true,contacts:demoContacts,photoKeys:[],createdAt:now-i*7e5},o);
   const cover=(cat)=>{const c=catOf(cat);return makeCover(c.e,c.h[0],c.h[1]);};
   listings=[
@@ -1080,16 +1098,29 @@ function fillContactSelect(sel){
 }
 function contactsHTML(contacts){
   if(!contacts.length)return'<p class="txt" style="color:var(--mut)">Контакты не указаны</p>';
-  return`<div class="contacts">${contacts.map(c=>{
-    const cfg=CCFG[c.type]||{name:c.type,direct:false};
+  const btns=contacts.map(c=>{
+    const cfg=CCFG[c.type]||{name:c.type,direct:false,color:'var(--ac)'};
+    const style=` style="--cb:${cfg.color||'var(--ac)'}"`;
+    if(c.type==='viber'){
+      return`<button class="contact-btn"${style} data-viber="${esc(digits(c.value))}" data-raw="${esc(c.value)}"><b>${cfg.name}</b><span>${esc(c.value)} • открыть чат</span></button>`;
+    }
     if(cfg.direct){
       const href=buildLink(c.type,c.value);
-      return`<a class="contact-btn" href="${esc(href)}" target="_blank" rel="noopener"><b>${cfg.name}</b><span>${esc(c.value)}</span></a>`;
+      const ext=/^https?:/.test(href)?' target="_blank" rel="noopener"':'';
+      return`<a class="contact-btn"${style} href="${esc(href)}"${ext}><b>${cfg.name}</b><span>${esc(c.value)}</span></a>`;
     }
-    return`<button class="contact-btn" data-copy="${esc(c.value)}" data-tip="${esc(cfg.tip||'Контакт скопирован')}"><b>${cfg.name}</b><span>${esc(c.value)} • скопировать</span></button>`;
-  }).join('')}</div>`;
+    return`<button class="contact-btn"${style} data-copy="${esc(c.value)}" data-tip="${esc(cfg.tip||'Контакт скопирован')}"><b>${cfg.name}</b><span>${esc(c.value)} • скопировать</span></button>`;
+  }).join('');
+  return`<div class="contacts">${btns}</div><div class="contacts-hint">Нажмите — откроется звонок, чат или профиль мессенджера.</div>`;
 }
 document.addEventListener('click',e=>{
+  const vb=e.target.closest('[data-viber]');
+  if(vb){
+    const num=vb.dataset.viber,raw=vb.dataset.raw||num;
+    copyText(raw,'Открываем Viber… Номер скопирован — если чат не открылся, вставьте его в Viber');
+    if(num.length>=10)setTimeout(()=>{location.href='viber://chat?number=%2B'+num;},200);
+    return;
+  }
   const cp=e.target.closest('[data-copy]');
   if(cp){copyText(cp.dataset.copy,cp.dataset.tip||'Скопировано');}
 });
@@ -1344,6 +1375,9 @@ function bindContactAdd(selId,valId,btnId,wrapId,getArr){
   $(btnId).onclick=()=>{
     const type=$(selId).value,val=$(valId).value.trim();
     if(!val){toast('Введите номер или имя пользователя',{type:'err'});return;}
+    if(['phone','sms','whatsapp','viber','imo'].includes(type)&&digits(val).length<10){
+      toast('Введите полный номер, например +7 900 123-45-67',{type:'err'});return;
+    }
     const arr=getArr();
     if(arr.some(c=>c.type===type&&c.value===val)){toast('Такой контакт уже добавлен');return;}
     arr.push({type,value:val});$(valId).value='';
@@ -1773,7 +1807,7 @@ const INFO={
     <ul>
       <li>OpenStreetMap/Nominatim — карта и определение города по координатам (передаются только координаты);</li>
       <li>cdnjs.cloudflare.com — библиотека просмотра PDF (загружается как обычный скрипт);</li>
-      <li>мессенджеры — открываются только по вашему нажатию на кнопку контакта.</li>
+      <li>мессенджеры (Telegram, WhatsApp, ВКонтакте, MAX, Одноклассники, Viber, IMO) — открываются только по вашему нажатию на кнопку контакта.</li>
     </ul>
     <h3>5. Цели и сроки</h3>
     <p>Цель — работа доски объявлений на вашем устройстве. Данные хранятся, пока вы их не удалите.</p>
@@ -1783,7 +1817,7 @@ const INFO={
     <div class="about-center">
       <img class="about-logo" src="icon.svg" alt="Антресоль.ка">
       <h3 style="margin-top:0">Антресоль.ка</h3>
-      <p class="muted">Версия 1.0.0</p>
+      <p class="muted">Версия 1.0.1</p>
     </div>
     <p>Антресоль — место, где живут вещи. Приоткрытая дверца, тёплый свет — вещи ждут новых хозяев, а специалисты ждут хорошую работу.</p>
     <p>Бесплатно. Без комиссий. Объявления, вакансии и резюме в одном приложении.</p>
