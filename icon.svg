@@ -1,6 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="100" fill="#2f4a38"/>
-  <path d="M120 250 L256 130 L392 250" stroke="#e2915f" stroke-width="28" fill="none" stroke-linecap="round"/>
-  <rect x="180" y="270" width="152" height="20" rx="10" fill="#e2915f"/>
-  <rect x="210" y="310" width="92" height="20" rx="10" fill="#e2915f"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#261a12"/><stop offset="1" stop-color="#140d08"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c97a4e"/><stop offset="1" stop-color="#96522f"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e09a66"/><stop offset="1" stop-color="#bd6f45"/>
+    </linearGradient>
+    <linearGradient id="doorOpen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c1734a"/><stop offset="1" stop-color="#8a4526"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf96"/><stop offset=".55" stop-color="#e2915f"/><stop offset="1" stop-color="#8a4526"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".65">
+      <stop offset="0" stop-color="#ffe2b8" stop-opacity=".95"/>
+      <stop offset=".6" stop-color="#ffb46b" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffb46b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb877" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffb877" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#f0a35c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- фон -->
+  <rect width="512" height="512" rx="114" fill="url(#bg)"/>
+  <circle cx="256" cy="238" r="215" fill="url(#glow)" opacity=".22"/>
+  <ellipse cx="262" cy="356" rx="152" ry="15" fill="#000000" opacity=".35"/>
+  <polygon points="262,306 368,306 402,376 230,376" fill="url(#beam)"/>
+
+  <!-- корпус антресоли -->
+  <rect x="126" y="142" width="260" height="170" rx="14" fill="url(#wood)"/>
+  <rect x="132" y="146" width="248" height="8" rx="4" fill="#e8a06b" opacity=".55"/>
+
+  <!-- светящееся отделение -->
+  <rect x="258" y="156" width="112" height="142" rx="8" fill="url(#inner)"/>
+  <ellipse cx="314" cy="212" rx="72" ry="62" fill="url(#glow)"/>
+  <rect x="258" y="156" width="112" height="10" rx="5" fill="#7a3c1e" opacity=".45"/>
+
+  <!-- коробка -->
+  <rect x="272" y="234" width="52" height="52" rx="6" fill="#4a2a18"/>
+  <rect x="272" y="246" width="52" height="5" fill="#2e1a0e" opacity=".6"/>
+  <rect x="294" y="234" width="8" height="52" fill="#2e1a0e" opacity=".5"/>
+
+  <!-- растение -->
+  <ellipse cx="343" cy="240" rx="6" ry="13" fill="#7fae74"/>
+  <ellipse cx="332" cy="248" rx="5" ry="10" fill="#6d9c64" transform="rotate(-24 332 248)"/>
+  <ellipse cx="354" cy="248" rx="5" ry="10" fill="#6d9c64" transform="rotate(24 354 248)"/>
+  <rect x="330" y="258" width="26" height="28" rx="5" fill="#4a2a18"/>
+
+  <!-- закрытая дверца -->
+  <rect x="140" y="156" width="112" height="142" rx="8" fill="url(#door)"/>
+  <rect x="152" y="168" width="88" height="118" rx="6" fill="none" stroke="#8a4a2e" stroke-width="3" opacity=".8"/>
+  <circle cx="242" cy="228" r="7" fill="#5a3220"/>
+  <circle cx="240" cy="226" r="2.5" fill="#e8a06b" opacity=".8"/>
+
+  <!-- открытая дверца -->
+  <polygon points="386,150 436,168 436,320 386,306" fill="url(#doorOpen)"/>
+  <line x1="386" y1="150" x2="386" y2="306" stroke="#7a3c1e" stroke-width="3"/>
+  <circle cx="424" cy="244" r="6" fill="#5a3220"/>
+
+  <!-- ценник -->
+  <path d="M424 250 Q418 274 402 286" fill="none" stroke="#f6c896" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(396 292) rotate(-18)">
+    <rect x="-22" y="-14" width="46" height="30" rx="7" fill="url(#tag)" stroke="#b96f3a" stroke-width="2"/>
+    <circle cx="-12" cy="1" r="4" fill="#7a3c1e"/>
+  </g>
+
+  <!-- искра находки -->
+  <path d="M392 108 l6 17 17 6 -17 6 -6 17 -6 -17 -17 -6 17 -6 z" fill="#ffd9a8" opacity=".95"/>
+  <circle cx="150" cy="122" r="4" fill="#ffd9a8" opacity=".5"/>
 </svg>
